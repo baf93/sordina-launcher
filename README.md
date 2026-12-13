@@ -11,7 +11,11 @@
   Android 8+ · 27 languages, voice and typed commands included · no account · no ads · no tracking · no servers · GPL-3.0
 </p>
 
-> 🇮🇹 *Sordina* è un launcher per Android che mette il telefono in sordina: l'importante passa, il resto aspetta te. Tutto resta sul telefono. La scheda del Play Store in italiano è in [store/listing/it.md](store/listing/it.md).
+<p align="center">
+  <a href="https://play.google.com/store/apps/details?id=app.sordina"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80"></a>
+</p>
+
+> 🇮🇹 *Sordina* è un launcher per Android che mette il telefono in sordina: l'importante passa, il resto aspetta te. Tutto resta sul telefono. [Scaricalo dal Play Store](https://play.google.com/store/apps/details?id=app.sordina). La scheda del Play Store in italiano è in [store/listing/it.md](store/listing/it.md).
 
 ---
 
