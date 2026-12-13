@@ -41,8 +41,12 @@ internal object CarTiles {
     private const val RED = 0xFFB3362C.toInt()
     private const val ALARM_RED = 0xFFE53935.toInt()
     private const val AMBER = 0xFFB9791A.toInt()
+    /** Gli stati di casa si guardano e basta: grigi, così non sembrano pulsanti */
+    private const val GRAY = 0xFF3B4044.toInt()
+    private const val GRAY_EDGE = 0xFF5C6368.toInt()
 
-    enum class State { IDLE, RUNNING, ARMING, ARMED, DISARMED, TRIGGERED, ON }
+    /** [READ]/[READ_ON]: uno stato di casa (sola lettura), spento o acceso. [WAIT]: si sta leggendo casa. */
+    enum class State { IDLE, RUNNING, ARMING, ARMED, DISARMED, TRIGGERED, ON, READ, READ_ON, WAIT }
 
     /** Il colore d'accento scelto in Sordina ("automatico": il verde acqua di Sordina) */
     fun accent(prefs: app.sordina.data.Prefs): Int = prefs.accent.takeIf { it != 0 && it != 1 } ?: 0xFF2E9C93.toInt()
@@ -52,6 +56,19 @@ internal object CarTiles {
 
     /** Il titolo "vuoto" sotto un riquadro grande: Android Auto vuole un titolo (senza si chiude), il nome sta dentro */
     const val NO_TITLE = "\u00A0"
+
+    /**
+     * Android Auto ridisegna un riquadro solo se cambia qualcosa oltre all'immagine: con lo stesso titolo vuoto
+     * un riquadro che passa da "…" a "21,5°C" resterebbe com'era. Si alterna quindi il titolo vuoto (1, 2 o 3 spazi
+     * invisibili) ogni volta che l'immagine di quel riquadro cambia.
+     */
+    private val titles = HashMap<String, Pair<Any, Int>>()
+    fun title(id: String, look: Any): String {
+        val (old, n) = titles[id] ?: (null to 1)
+        val next = if (old == null || old == look) n else n % 3 + 1
+        titles[id] = look to next
+        return NO_TITLE.repeat(next)
+    }
 
     /** Quante lettere stanno su una riga sotto un riquadro grande */
     private const val LINE = 9
@@ -118,15 +135,20 @@ internal object CarTiles {
                 State.TRIGGERED -> ALARM_RED
                 State.DISARMED -> GREEN
                 State.IDLE -> DARK
+                State.READ, State.READ_ON -> GRAY
+                State.WAIT -> ColorUtils.blendARGB(DARK, GRAY, 0.5f)
             }
             // Allarme: il bordo del suo colore (scattato: bianco, che si veda); il resto: l'accento
             val edge = when (state) {
                 State.TRIGGERED -> Color.WHITE
                 State.ARMING, State.ARMED, State.DISARMED -> fill
+                // Uno stato acceso (luce, porta aperta): il bordo d'accento; spento o in lettura: grigio
+                State.READ, State.WAIT -> GRAY_EDGE
                 else -> accent
             }
             frame(c, SIZE, fill, edge)
-            val ink = inkOn(fill)
+            // Mentre si legge casa il riquadro c'è già, col suo nome, solo più spento
+            val ink = inkOn(fill).let { if (state == State.WAIT) ColorUtils.setAlphaComponent(it, 0x99) else it }
             val inner = (MARGIN + BORDER + 12).toInt()
             // Un nome lungo ("Buonanotte casa") va su due righe, un po' più piccolo; l'icona si fa da parte
             val long = name != null && name.length > 10

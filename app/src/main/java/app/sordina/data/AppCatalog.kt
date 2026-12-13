@@ -133,6 +133,17 @@ class AppCatalog(private val context: Context) {
         return synchronized(iconCache) { iconCache.getOrPut(key) { bmp } }
     }
 
+    /**
+     * Dimentica le icone di un pacchetto: dopo un aggiornamento l'app può avere un'icona nuova,
+     * e senza questo Sordina mostrerebbe la vecchia fino al riavvio.
+     */
+    private fun forgetIcons(pkg: String?) {
+        if (pkg == null) return
+        synchronized(iconCache) {
+            iconCache.keys.removeAll { it.startsWith("$pkg/") || it.startsWith("$pkg:") || it == "act:$pkg" }
+        }
+    }
+
     /** Prepara in sottofondo le icone di tutte le app, così la lista scorre liscia. */
     fun warmIcons(apps: List<AppEntry>) { apps.forEach { icon(it) } }
 
@@ -144,11 +155,12 @@ class AppCatalog(private val context: Context) {
                 if (packageName != null && packageName in prefs.braked) app.sordina.data.Tally.flag("farewell")
                 // Rimossa davvero (non un aggiornamento: lì arriva onPackageChanged)
                 if (packageName != null) runCatching { prefs.forgetApp(packageName) }
+                forgetIcons(packageName)
                 onChange()
             }
-            override fun onPackageAdded(packageName: String?, user: UserHandle?) = onChange()
-            override fun onPackageChanged(packageName: String?, user: UserHandle?) = onChange()
-            override fun onPackagesAvailable(p: Array<out String>?, u: UserHandle?, r: Boolean) = onChange()
+            override fun onPackageAdded(packageName: String?, user: UserHandle?) { forgetIcons(packageName); onChange() }
+            override fun onPackageChanged(packageName: String?, user: UserHandle?) { forgetIcons(packageName); onChange() }
+            override fun onPackagesAvailable(p: Array<out String>?, u: UserHandle?, r: Boolean) { p?.forEach(::forgetIcons); onChange() }
             override fun onPackagesUnavailable(p: Array<out String>?, u: UserHandle?, r: Boolean) = onChange()
             // Una web app fissata o tolta. Le app cambiano spesso le loro scorciatoie (WhatsApp con ogni chat):
             // si ricarica solo se cambiano quelle fissate qui.

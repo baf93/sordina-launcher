@@ -12,8 +12,8 @@ android {
         applicationId = "app.sordina"
         minSdk = 26
         targetSdk = 36
-        versionCode = 21
-        versionName = "0.3.3"
+        versionCode = 23
+        versionName = "0.3.5"
     }
 
     // La chiave di caricamento Play non sta mai su disco: la ricava signing/release.sh da una password e la passa qui
@@ -66,7 +66,7 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("androidx.core:core-ktx:1.15.0")
     // Date, indirizzi e codici di spedizione nei messaggi: un modello piccolo, sul telefono (niente testo esce)
-    implementation("com.google.mlkit:entity-extraction:16.0.0-beta5")
+    implementation("com.google.mlkit:entity-extraction:16.0.0-beta6")
     // Lettore QR di Play Services: niente permesso fotocamera, si apre solo quando lo tocchi
     implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
     // Sordina sullo schermo dell'auto (Android Auto): solo i modelli di Google, niente disegno libero

@@ -49,13 +49,22 @@ object BrakeGuard {
     }
 
     /** Hai aspettato e aperto l'app dal freno. */
-    fun passed(pkg: String) { allowed = pkg }
+    fun passed(pkg: String) { allowed = pkg; PipGuard.release(pkg) }
 
     /** Sei in Casa: la sessione è finita, da qui l'app frenata ripassa dal freno. Niente da guardare. */
     fun atHome(context: Context, prefs: Prefs) {
         allowed = null
         until = 0
         stop()
+        // L'app aperta dal freno può essere rimasta in finestrella sopra Casa: la sessione è finita anche per lei
+        if (prefs.brakeGuard && prefs.braked.isNotEmpty() && brakeNow(prefs)) SordinaAccess.checkPip(prefs.braked)
+    }
+
+    /** Dall'accessibilità: l'app frenata [pkg] è in finestrella e nessuno l'ha aperta dal freno. */
+    fun onPip(context: Context, pkg: String) {
+        val prefs = app.sordina.SordinaApp.of(context).prefs
+        if (!prefs.brakeGuard || pkg == allowed || pkg !in prefs.braked || !brakeNow(prefs)) return
+        PipGuard.hold(context, pkg)
     }
 
     /** Hai lasciato Casa (un'app, le recenti, lo schermo spento): per un'ora si guarda chi va davanti. */
@@ -134,6 +143,8 @@ object BrakeGuard {
             Intent(context, MainActivity::class.java).putExtra(EXTRA, pkg).putExtra(VIA, via).putExtra(TOKEN, token)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT),
         )
+        // Coperta dal freno, un'app col video va in finestrella e il video continua sopra il freno: si ferma
+        if (via == null) PipGuard.hold(context, pkg)
         return true
     }
 

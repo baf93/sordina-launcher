@@ -257,8 +257,11 @@ class MainActivity : ComponentActivity(), Ops {
         mode = prefs.mode
         hidden = prefs.hidden
         if (!prefs.onboarded) { screen = Screen.ONBOARDING; onbStep = prefs.onboardStep }
-        handleIntent(intent)
+        // Ricreata da Android (memoria, un cambio di sistema): l'intent è quello di quando era partita, magari ore fa
+        // (la pagina Sordina da una notifica). Tornando indietro da un'app si vuole Casa, non quella pagina di nuovo
+        if (savedInstanceState == null) handleIntent(intent)
         backdropChanged()
+        if (android.os.Build.VERSION.SDK_INT >= 27) wallpaperColors?.let { runCatching { android.app.WallpaperManager.getInstance(this).addOnColorsChangedListener(it, android.os.Handler(mainLooper)) } }
 
         appsCallback = catalog.registerChanges {
             // Dieci app aggiornate di fila: un ricaricamento solo, dopo l'ultima
@@ -310,6 +313,7 @@ class MainActivity : ComponentActivity(), Ops {
     }
 
     override fun onDestroy() {
+        if (android.os.Build.VERSION.SDK_INT >= 27) wallpaperColors?.let { runCatching { android.app.WallpaperManager.getInstance(this).removeOnColorsChangedListener(it) } }
         appsCallback?.let { catalog.unregister(it) }
         recognizer?.destroy()
         calendarObserver?.let { runCatching { contentResolver.unregisterContentObserver(it) } }
@@ -386,6 +390,7 @@ class MainActivity : ComponentActivity(), Ops {
         SordinaListener.rebind(this)
         SordinaAccess.revive(this)
         BrakeGuard.atHome(this, prefs)
+        wallpaperOffsets()
         // Le serrature e gli allarmi di casa, per chiedere l'impronta: si riguardano ogni sei ore (e dopo ogni comando)
         // Fuori casa senza https la casa non risponde: si riprova al massimo ogni dieci minuti
         val t = System.currentTimeMillis()
@@ -429,6 +434,8 @@ class MainActivity : ComponentActivity(), Ops {
         if (screen != Screen.SETTINGS && screen != Screen.ONBOARDING) screen = Screen.HOME
         query = ""
         notice = null
+        // Gli adesivi nuovi si festeggiano una volta: uscendo il riquadro se ne va, non ti aspetta al ritorno
+        celebrate = emptyList()
     }
 
     // Dati
@@ -794,6 +801,34 @@ class MainActivity : ComponentActivity(), Ops {
             window.setBackgroundDrawableResource(R.color.paper)
         }
         lifecycleScope.launch { backdrop = withContext(Dispatchers.IO) { Backdrops.load(this@MainActivity, m, prefs.wallpaperPreset, prefs.solidColor) } }
+        wallpaperOffsets()
+    }
+
+    /**
+     * Lo sfondo del telefono cambiato da fuori (un tema dalle impostazioni, un'altra foto): prima i colori delle scritte
+     * restavano quelli del vecchio sfondo fino al riavvio di Casa, e su uno sfondo chiaro il testo chiaro non si leggeva.
+     */
+    private val wallpaperColors = if (android.os.Build.VERSION.SDK_INT >= 27) android.app.WallpaperManager.OnColorsChangedListener { _, which ->
+        if (which and android.app.WallpaperManager.FLAG_SYSTEM != 0 && prefs.wallpaperMode == 1) backdropChanged()
+    } else null
+
+    /**
+     * Come ogni Home: si dice allo sfondo del telefono dove sta Casa (al centro, una pagina sola). Senza, alcuni sfondi
+     * (quelli dei temi Samsung) dopo un gesto restano spostati o spariscono.
+     */
+    private fun wallpaperOffsets() {
+        if (prefs.wallpaperMode != 1) return
+        val token = window.decorView.windowToken ?: return
+        runCatching {
+            val wm = android.app.WallpaperManager.getInstance(this)
+            wm.setWallpaperOffsetSteps(0f, 0f)
+            wm.setWallpaperOffsets(token, 0.5f, 0.5f)
+        }
+    }
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        wallpaperOffsets()
     }
     internal val notifIcons = HashMap<String, androidx.compose.ui.graphics.ImageBitmap?>()
 

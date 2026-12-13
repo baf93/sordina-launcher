@@ -214,10 +214,10 @@ class CarHome(cc: CarContext, private val motion: CarMotion) : Screen(cc) {
         val big = carContext.carAppApiLevel >= 8
         val accent = CarTiles.accent(prefs)
         // Grande: nome e stato dentro il riquadro (sotto, l'auto li taglierebbe); piccolo: sotto, come sempre
-        fun item(name: String, caption: String?, glyph: Int, state: CarTiles.State, inner: String? = null, onClick: () -> Unit): GridItem {
+        fun item(name: String, caption: String?, glyph: Int, state: CarTiles.State, inner: String? = null, title: String = CarTiles.NO_TITLE, onClick: () -> Unit): GridItem {
             // Grande: nome e stato dentro il riquadro, centrati; sotto un titolo vuoto (l'auto allinea a sinistra e taglia,
             // ma senza titolo Android Auto si chiude: "A title must be set on the row")
-            if (big) return GridItem.Builder().setTitle(CarTiles.NO_TITLE)
+            if (big) return GridItem.Builder().setTitle(title)
                 .setImage(CarTiles.tile(carContext, glyph, state, accent, caption, inner ?: name), GridItem.IMAGE_TYPE_LARGE)
                 .setOnClickListener(onClick)
                 .build()
@@ -246,8 +246,13 @@ class CarHome(cc: CarContext, private val motion: CarMotion) : Screen(cc) {
                 else -> tr(R.string.auto_alarm_off)
             }
             // Grande: sotto il riquadro "Allarme", dentro il nome corto ("Centrale Naboo" → "Naboo") e lo stato
-            if (big && (reading || running == id)) GridItem.Builder().setTitle(CarTiles.NO_TITLE).setLoading(true).build()
-            else if (big) item(a.name, text, R.drawable.car_shield, state, names[id] ?: CarTiles.shortName(a.name) ?: a.name) { alarmTile(id) }
+            val inner = names[id] ?: CarTiles.shortName(a.name) ?: a.name
+            // Mentre si legge casa: il riquadro col suo nome, spento, e "…" (non la rotellina dell'auto)
+            if (big && reading && running != id) GridItem.Builder().setTitle(CarTiles.title(id, "wait"))
+                .setImage(CarTiles.tile(carContext, R.drawable.car_shield, CarTiles.State.WAIT, accent, "…", inner), GridItem.IMAGE_TYPE_LARGE)
+                .build()
+            else if (big && running == id) GridItem.Builder().setTitle(CarTiles.NO_TITLE).setLoading(true).build()
+            else if (big) item(a.name, text, R.drawable.car_shield, state, inner, title = CarTiles.title(id, state to text)) { alarmTile(id) }
             else item(names[id] ?: a.name, text, R.drawable.car_shield, state) { alarmTile(id) }
         }
         val routines = carRoutines().entries.let { if (big) it else it.take((room - alarms.size).coerceAtLeast(0)) }.map { (id, r) ->
@@ -267,10 +272,15 @@ class CarHome(cc: CarContext, private val motion: CarMotion) : Screen(cc) {
             val name = names[id] ?: ha
             val e = homeStates[id]
             val value = e?.let(HaStates::label) ?: "…"
-            val st = if (e != null && HaStates.active(e)) CarTiles.State.ON else CarTiles.State.IDLE
-            if (big && reading) GridItem.Builder().setTitle(CarTiles.NO_TITLE).setLoading(true).build()
-            else if (big) GridItem.Builder().setTitle(CarTiles.NO_TITLE)
-                .setImage(CarTiles.tile(carContext, CarTiles.glyphFor(e, id), st, accent, name, value), GridItem.IMAGE_TYPE_LARGE)
+            // Sola lettura: grigi (acceso, come una luce o una porta aperta: col bordo d'accento). In lettura: spenti, "…"
+            val st = when {
+                reading && big -> CarTiles.State.WAIT
+                e != null && HaStates.active(e) -> CarTiles.State.READ_ON
+                else -> CarTiles.State.READ
+            }
+            val shown = if (reading && big) "…" else value
+            if (big) GridItem.Builder().setTitle(CarTiles.title(id, st to shown))
+                .setImage(CarTiles.tile(carContext, CarTiles.glyphFor(e, id), st, accent, name, shown), GridItem.IMAGE_TYPE_LARGE)
                 .setOnClickListener { loadAlarmStates() }
                 .build()
             else GridItem.Builder().setTitle(name).setText(value)

@@ -67,7 +67,7 @@ class SordinaAccess : AccessibilityService() {
             }
             AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> {
                 if (pkg == pending?.pkg) { tryFill(); return }
-                runCatching { BrakeGuard.onForeground(this, pkg) }
+                runCatching { foreground(pkg) }
                 // Un browser davanti: da qui si guarda che sito mostra; un'altra app: i browser tornano muti
                 val browser = pkg.takeIf { WebBrake.isBrowser(it) && it in watching.orEmpty() }
                 if (browser != front) { front = browser; watch() }
@@ -75,6 +75,47 @@ class SordinaAccess : AccessibilityService() {
             }
             AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED -> if (pkg == front) soon(WebBrake.EVERY)
         }
+    }
+
+    private val brakes = android.os.Handler(android.os.Looper.getMainLooper())
+
+    /**
+     * Un'app frenata ha cambiato finestra: il freno sale solo se è davvero lei davanti.
+     * Le app mandano questo avviso anche mentre se ne vanno (tornando a Casa) o quando si rimpiccioliscono
+     * in finestrella: lì il freno saliva sopra Casa senza motivo, e la finestrella continuava il video.
+     * Se non si capisce chi c'è davanti (le finestre non sono ancora pronte) si riguarda un attimo dopo, poi si frena.
+     */
+    private fun foreground(pkg: String, attempt: Int = 0) {
+        val state = runCatching { windowState(pkg) }.getOrNull()
+        val last = attempt >= RECHECK.size
+        when {
+            state == null || state.front == pkg -> BrakeGuard.onForeground(this, pkg)
+            state.pip -> BrakeGuard.onPip(this, pkg)
+            // Le finestre di Android arrivano un attimo dopo l'avviso: si riguarda prima di decidere
+            !last -> brakes.postDelayed({ runCatching { foreground(pkg, attempt + 1) } }, RECHECK[attempt])
+            state.front == null -> BrakeGuard.onForeground(this, pkg)
+            // Davanti c'è un'altra app (o Casa): l'avviso era di un'app che se ne andava
+        }
+    }
+
+    /** [front]: l'app della finestra attiva (null: non si sa). [pip]: [pkg] è in finestrella. */
+    private class Windows(val front: String?, val pip: Boolean)
+
+    private fun windowState(pkg: String): Windows? {
+        val list = windows ?: return null
+        if (list.isEmpty()) return null
+        val apps = list.filter { it.type == android.view.accessibility.AccessibilityWindowInfo.TYPE_APPLICATION }
+        val pip = Build.VERSION.SDK_INT >= 33 && apps.any { it.isInPictureInPictureMode && it.root?.packageName?.toString() == pkg }
+        val active = apps.firstOrNull { (it.isActive || it.isFocused) && !(Build.VERSION.SDK_INT >= 33 && it.isInPictureInPictureMode) }
+        return Windows(active?.root?.packageName?.toString(), pip)
+    }
+
+    /** Le app frenate in finestrella adesso (tornando a Casa): si fermano. */
+    private fun pipNow(braked: Set<String>) {
+        if (Build.VERSION.SDK_INT < 33) return
+        val list = windows ?: return
+        list.filter { it.isInPictureInPictureMode }.mapNotNull { it.root?.packageName?.toString() }
+            .filter { it in braked }.forEach { BrakeGuard.onPip(this, it) }
     }
 
     /** Il browser davanti adesso, se ce n'è uno da guardare */
@@ -226,7 +267,17 @@ class SordinaAccess : AccessibilityService() {
         }
 
         /** Le app frenate (o l'opzione) sono cambiate: si aggiorna cosa ascoltare. */
+        /** Fra un controllo e l'altro delle finestre, quando non è chiaro chi c'è davanti */
+        private val RECHECK = longArrayOf(200, 400)
+
         fun refresh() { instance?.let { s -> runCatching { s.watch() } } }
+
+        /** Tornando a Casa: un'app frenata rimasta in finestrella? Si guarda subito e dopo l'animazione del ritorno. */
+        fun checkPip(braked: Set<String>) {
+            val s = instance ?: return
+            s.brakes.postDelayed({ runCatching { s.pipNow(braked) } }, 300)
+            s.brakes.postDelayed({ runCatching { s.pipNow(braked) } }, 1200)
+        }
 
         /** Spegne lo schermo come il tasto laterale. false se l'accessibilità non c'è. */
         fun lock(): Boolean {
