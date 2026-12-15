@@ -238,13 +238,6 @@ fun SettingsScreen(
                     TopicCard(tr(R.string.s_search), tr(R.string.t_search_d), Icons.Rounded.Search) { sub = Sub.SEARCH }
                     TopicCard(tr(R.string.s_ha), tr(R.string.t_ha_d), Icons.Rounded.Lightbulb) { sub = Sub.HA }
                     TopicCard(tr(R.string.t_general), tr(R.string.t_general_d), Icons.Rounded.Tune) { sub = Sub.GENERAL }
-                    // Nella Lite i fumetti dalle notifiche si accendono da qui: facoltativi, senza insistere
-                    if (Edition.LITE) {
-                        Spacer(Modifier.height(18.dp))
-                        Group {
-                            PermLine(tr(R.string.perm_notifications), tr(R.string.ob_perm_notif), perms.listener, Icons.Rounded.Notifications) { ops.openListenerSettings() }
-                        }
-                    }
                 }
 
                 // ── Notifiche: tutto aspetta in Sordina, tranne. Dal generico allo specifico
@@ -294,6 +287,9 @@ fun SettingsScreen(
                             }
                         }
                         Toggle(tr(R.string.n_cards), prefs.homeCards, null, Icons.Rounded.AutoAwesome) { v -> change { prefs.homeCards = v } }
+                        // Nella Lite le schede possono nascere anche dalle notifiche (codici, chiamate perse, musica):
+                        // facoltativo, l'interruttore porta al permesso di Android, per accenderlo e per spegnerlo
+                        if (Edition.LITE && prefs.homeCards) Toggle(tr(R.string.perm_notifications), perms.listener, tr(R.string.ob_perm_notif), Icons.Rounded.Notifications) { ops.openListenerSettings() }
                         // Solo nella versione di prova: tutti i disegni, uno sotto l'altro
                         if ((ctx.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) Line("Tutte le sordine", "", null, Icons.Rounded.Collections) { sub = Sub.MASCOTS }
                     }

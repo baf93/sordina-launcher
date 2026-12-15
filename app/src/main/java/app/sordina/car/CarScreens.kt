@@ -115,9 +115,10 @@ internal class CodeScreen(
         val input = InputSignInMethod.Builder(object : InputCallback {
             override fun onInputSubmitted(text: String) { submit(text) }
         })
-            // Il codice dell'allarme non si legge sullo schermo dell'auto: pallini, come una password
+            // Il codice dell'allarme non si legge sullo schermo dell'auto: pallini, come una password.
+            // Niente tastiera numerica: con quella Android Auto mostra le cifre anche in un campo password
             .setInputType(InputSignInMethod.INPUT_TYPE_PASSWORD)
-            .setKeyboardType(InputSignInMethod.KEYBOARD_NUMBER)
+            .setKeyboardType(InputSignInMethod.KEYBOARD_DEFAULT)
             .setHint(tr(R.string.auto_code_hint))
             .setShowKeyboardByDefault(true)
             .apply { error?.let { setErrorMessage(it) } }
