@@ -1476,4 +1476,7 @@
     <string name="hs_remove">移除</string>
     <string name="hs_names">車內名稱</string>
     <string name="hs_names_hint">短名稱更適合圖塊。留空則使用 Home Assistant 中的名稱。</string>
+    <string name="why_lite">這是 Sordina Lite：同樣的主畫面、同樣的外觀、同樣的吉祥物，只是更輕。它不會暫存通知，不會幫應用程式踩煞車，也沒有要收集的成就，所有權限都是選用的。如果哪天你也想要這些，還有完整版 Sordina。</string>
+    <string name="ob2_pc_title">可以看看你的聯絡人嗎？</string>
+    <string name="ob2_pc_why">這樣你就能說「打給安娜」或「傳訊息給馬可」，我會找到對的人。選用：聯絡人只留在手機上。</string>
 </resources>

@@ -9,4 +9,6 @@
     <string name="access_desc">Sordina Lite nutzt die Bedienungshilfen nur für zwei Dinge: den Bildschirm mit Doppeltippen sperren und für dich einen Satz eingeben, wo Apps ihn nicht von außen annehmen (Home Assistant Assist, Signal). Den Bildschirm sieht es nur wenige Sekunden an, nur in dieser App, nur wenn du darum bittest. Nichts verlässt das Telefon.</string>
     <string name="ob2_pn_s2">Such Sordina Lite und tippe darauf</string>
     <string name="ob2_ph_s2">Wähle Sordina Lite</string>
+    <string name="why_idea">Das Handy ist ein wunderbares Instrument, aber es spielt immer in voller Lautstärke. Sordina Lite schaltet es nicht aus und nimmt es dir nicht weg: Statt eines Icon-Rasters gibt es eine ruhige Seite. Du sagst, was du brauchst, erledigst es, und es wird wieder ruhig.</string>
+    <string name="ob_perm_contacts">Freiwillig: um Menschen beim Namen anzurufen und ihnen zu schreiben</string>
 </resources>

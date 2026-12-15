@@ -11,4 +11,6 @@
     <string name="access_desc">Sordina Lite uses accessibility for two things only: locking the screen with a double tap, and typing a phrase for you where apps don\'t accept it from outside (Home Assistant Assist, Signal). It looks at the screen only for a few seconds, only in that app, only when you ask. Nothing leaves the phone.</string>
     <string name="ob2_pn_s2">Find Sordina Lite and tap it</string>
     <string name="ob2_ph_s2">Choose Sordina Lite</string>
+    <string name="why_idea">Your phone is a wonderful instrument, but it always plays at full volume. Sordina Lite doesn\'t switch it off or take it away: instead of a grid of icons there\'s a quiet page. You say what you need, you do it, and calm returns.</string>
+    <string name="ob_perm_contacts">Optional: to call and text people by name</string>
 </resources>

@@ -9,4 +9,6 @@
     <string name="access_desc">Sordina Lite는 접근성을 두 가지에만 사용해요. 두 번 탭해 화면을 잠그는 것, 그리고 외부 입력을 받지 않는 앱(Home Assistant Assist, Signal)에 대신 문장을 입력하는 것이에요. 화면은 몇 초 동안, 그 앱에서만, 요청할 때만 봐요. 휴대전화 밖으로 나가는 것은 없어요.</string>
     <string name="ob2_pn_s2">Sordina Lite를 찾아 탭하세요</string>
     <string name="ob2_ph_s2">Sordina Lite를 선택하세요</string>
+    <string name="why_idea">휴대폰은 멋진 악기지만 늘 최대 음량으로 울립니다. Sordina Lite는 그것을 끄거나 빼앗지 않습니다. 아이콘 격자 대신 조용한 페이지가 있습니다. 필요한 걸 말하고, 하고 나면, 다시 고요해집니다.</string>
+    <string name="ob_perm_contacts">선택 사항: 이름으로 전화하고 메시지를 보내기 위해</string>
 </resources>

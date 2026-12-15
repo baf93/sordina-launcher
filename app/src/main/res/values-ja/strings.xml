@@ -1476,4 +1476,7 @@
     <string name="hs_remove">削除</string>
     <string name="hs_names">車内での名前</string>
     <string name="hs_names_hint">短い名前のほうがタイルに収まります。空欄なら Home Assistant の名前を使います。</string>
+    <string name="why_lite">これは Sordina Lite です。同じホーム、同じ見た目、同じマスコットで、もっと軽く。通知を取り置かず、アプリにブレーキをかけず、集める実績もありません。権限はすべて任意です。いつかそれも欲しくなったら、完全版の Sordina があります。</string>
+    <string name="ob2_pc_title">連絡先を見てもいいですか？</string>
+    <string name="ob2_pc_why">「アンナに電話」「マルコにメッセージ」と言えば、ぴったりの相手を見つけます。任意です。連絡先はスマホから出ません。</string>
 </resources>

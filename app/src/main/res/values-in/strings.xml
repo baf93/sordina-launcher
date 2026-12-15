@@ -1476,4 +1476,7 @@
     <string name="hs_remove">Hapus</string>
     <string name="hs_names">Nama di mobil</string>
     <string name="hs_names_hint">Nama pendek lebih pas di ubin. Biarkan kosong untuk memakai nama Home Assistant.</string>
+    <string name="why_lite">Ini Sordina Lite: layar utama yang sama, tampilan yang sama, maskot yang sama, hanya lebih ringan. Tidak menahan notifikasi, tidak mengerem aplikasi, dan tidak punya pencapaian untuk dikumpulkan, dan semua izin bersifat opsional. Kalau suatu hari kamu juga ingin itu, ada Sordina, versi lengkapnya.</string>
+    <string name="ob2_pc_title">Boleh aku lihat kontakmu?</string>
+    <string name="ob2_pc_why">Jadi kamu bisa bilang «telepon Ana» atau «kirim pesan ke Budi» dan aku menemukan orang yang tepat. Opsional: kontak tetap di ponsel.</string>
 </resources>

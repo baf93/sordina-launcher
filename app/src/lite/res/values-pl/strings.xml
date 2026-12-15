@@ -9,4 +9,6 @@
     <string name="access_desc">Sordina Lite używa ułatwień dostępu tylko do dwóch rzeczy: blokowania ekranu dwukrotnym dotknięciem i wpisywania za ciebie zdania tam, gdzie aplikacje nie przyjmują go z zewnątrz (Assist Home Assistant, Signal). Patrzy na ekran tylko przez kilka sekund, tylko w tej aplikacji, tylko gdy o to poprosisz. Nic nie opuszcza telefonu.</string>
     <string name="ob2_pn_s2">Znajdź Sordina Lite i dotknij</string>
     <string name="ob2_ph_s2">Wybierz Sordina Lite</string>
+    <string name="why_idea">Telefon to wspaniały instrument, ale zawsze gra na pełną głośność. Sordina Lite go nie wyłącza i ci go nie zabiera: zamiast siatki ikon jest spokojna strona. Mówisz, czego potrzebujesz, robisz to i wraca spokój.</string>
+    <string name="ob_perm_contacts">Opcjonalnie: by dzwonić i pisać do osób po imieniu</string>
 </resources>

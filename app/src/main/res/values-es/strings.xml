@@ -1507,4 +1507,7 @@
     <string name="hs_remove">Quitar</string>
     <string name="hs_names">Nombres en el coche</string>
     <string name="hs_names_hint">Los nombres cortos caben mejor en los recuadros. Vacío: se usa el nombre de Home Assistant.</string>
+    <string name="why_lite">Esta es Sordina Lite: la misma pantalla de inicio, el mismo aspecto, la misma mascota, pero más ligera. No retiene notificaciones, no frena apps ni tiene logros que coleccionar, y todos los permisos son opcionales. Si algún día quieres también eso, está Sordina, la versión completa.</string>
+    <string name="ob2_pc_title">¿Puedo ver tus contactos?</string>
+    <string name="ob2_pc_why">Así puedes decir «llama a Ana» o «escribe a Marcos» y encuentro a la persona correcta. Es opcional: los contactos se quedan en el móvil.</string>
 </resources>

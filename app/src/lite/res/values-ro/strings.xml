@@ -9,4 +9,6 @@
     <string name="access_desc">Sordina Lite folosește accesibilitatea doar pentru două lucruri: să blocheze ecranul cu o atingere dublă și să scrie pentru tine o frază acolo unde aplicațiile nu o acceptă din afară (Assist din Home Assistant, Signal). Se uită la ecran doar câteva secunde, doar în acea aplicație, doar când îi ceri. Nimic nu iese din telefon.</string>
     <string name="ob2_pn_s2">Găsește Sordina Lite și atinge</string>
     <string name="ob2_ph_s2">Alege Sordina Lite</string>
+    <string name="why_idea">Telefonul e un instrument minunat, dar cântă mereu la volum maxim. Sordina Lite nu îl oprește și nu ți-l ia: în locul unei grile de pictograme e o pagină liniștită. Spui ce-ți trebuie, faci și revine liniștea.</string>
+    <string name="ob_perm_contacts">Opțional: pentru a suna și a scrie oamenilor după nume</string>
 </resources>

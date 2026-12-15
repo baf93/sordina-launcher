@@ -9,4 +9,6 @@
     <string name="access_desc">Sordina Lite gebruikt toegankelijkheid voor maar twee dingen: het scherm vergrendelen met dubbeltikken en voor jou een zin typen waar apps die niet van buitenaf aannemen (Home Assistant Assist, Signal). Het kijkt maar een paar seconden naar het scherm, alleen in die app, alleen als je erom vraagt. Niets verlaat de telefoon.</string>
     <string name="ob2_pn_s2">Zoek Sordina Lite en tik erop</string>
     <string name="ob2_ph_s2">Kies Sordina Lite</string>
+    <string name="why_idea">Je telefoon is een prachtig instrument, maar hij speelt altijd op vol volume. Sordina Lite zet hem niet uit en neemt hem niet af: in plaats van een raster met iconen is er een rustige pagina. Je zegt wat je nodig hebt, je doet het, en het wordt weer rustig.</string>
+    <string name="ob_perm_contacts">Optioneel: om mensen bij naam te bellen en te berichten</string>
 </resources>

@@ -9,4 +9,6 @@
     <string name="access_desc">Sordina Lite käyttää esteettömyyttä vain kahteen asiaan: näytön lukitsemiseen kaksoisnapautuksella ja lauseen kirjoittamiseen puolestasi sovelluksiin, jotka eivät ota sitä vastaan ulkopuolelta (Home Assistantin Assist, Signal). Se katsoo näyttöä vain muutaman sekunnin, vain siinä sovelluksessa, vain kun pyydät. Mikään ei lähde puhelimesta.</string>
     <string name="ob2_pn_s2">Etsi Sordina Lite ja napauta sitä</string>
     <string name="ob2_ph_s2">Valitse Sordina Lite</string>
+    <string name="why_idea">Puhelin on upea soitin, mutta se soi aina täysillä. Sordina Lite ei sammuta sitä eikä vie sitä sinulta: kuvakeruudukon tilalla on rauhallinen sivu. Sanot mitä tarvitset, teet sen, ja rauha palaa.</string>
+    <string name="ob_perm_contacts">Vapaaehtoinen: soittamiseen ja viestimiseen nimellä</string>
 </resources>

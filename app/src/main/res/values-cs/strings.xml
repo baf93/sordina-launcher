@@ -1553,4 +1553,7 @@
     <string name="hs_remove">Odebrat</string>
     <string name="hs_names">Názvy v autě</string>
     <string name="hs_names_hint">Krátké názvy se do dlaždic vejdou lépe. Nech prázdné pro název z Home Assistant.</string>
+    <string name="why_lite">Tohle je Sordina Lite: stejná domovská obrazovka, stejný vzhled, stejný maskot, jen lehčí. Nezadržuje oznámení, nebrzdí aplikace a nemá úspěchy ke sbírání, a každé oprávnění je volitelné. Pokud to jednou budeš chtít taky, existuje Sordina, plná verze.</string>
+    <string name="ob2_pc_title">Můžu vidět tvoje kontakty?</string>
+    <string name="ob2_pc_why">Pak můžeš říct „zavolej Aničce“ nebo „napiš Markovi“ a já najdu správného člověka. Je to volitelné: kontakty zůstávají v telefonu.</string>
 </resources>

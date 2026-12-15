@@ -9,4 +9,6 @@
     <string name="access_desc">Sordina Lite 只把无障碍功能用于两件事：双击锁定屏幕，以及在不接受外部输入的应用（Home Assistant Assist、Signal）中替你输入一句话。它只在那个应用里、只在你要求时、只看几秒钟屏幕。任何内容都不会离开手机。</string>
     <string name="ob2_pn_s2">找到 Sordina Lite 并点按</string>
     <string name="ob2_ph_s2">选择 Sordina Lite</string>
+    <string name="why_idea">手机是一件美妙的乐器，却总是开到最大音量。Sordina Lite 不会关掉它，也不会把它拿走：取代图标网格的是一个安静的页面。你说出需要什么，做完，安静就回来了。</string>
+    <string name="ob_perm_contacts">可选：用名字打电话和发消息</string>
 </resources>

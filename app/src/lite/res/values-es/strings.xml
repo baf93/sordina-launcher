@@ -9,4 +9,6 @@
     <string name="access_desc">Sordina Lite usa la accesibilidad solo para dos cosas: bloquear la pantalla con un doble toque y escribir por ti una frase donde las apps no la aceptan desde fuera (Assist de Home Assistant, Signal). Mira la pantalla solo unos segundos, solo en esa app, solo cuando se lo pides. Nada sale del teléfono.</string>
     <string name="ob2_pn_s2">Busca Sordina Lite y tócala</string>
     <string name="ob2_ph_s2">Elige Sordina Lite</string>
+    <string name="why_idea">El móvil es un instrumento maravilloso, pero siempre suena a todo volumen. Sordina Lite no lo apaga ni te lo quita: en lugar de una cuadrícula de iconos hay una página tranquila. Dices lo que necesitas, lo haces y vuelve la calma.</string>
+    <string name="ob_perm_contacts">Opcional: para llamar y escribir a las personas por su nombre</string>
 </resources>

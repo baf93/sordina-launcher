@@ -1501,4 +1501,7 @@
     <string name="hs_remove">Poista</string>
     <string name="hs_names">Nimet autossa</string>
     <string name="hs_names_hint">Lyhyet nimet mahtuvat ruutuihin paremmin. Jätä tyhjäksi, niin käytetään Home Assistantin nimeä.</string>
+    <string name="why_lite">Tämä on Sordina Lite: sama aloitusnäkymä, sama ulkoasu, sama maskotti, vain kevyempänä. Se ei pidätä ilmoituksia, ei jarruta sovelluksia eikä siinä ole saavutuksia kerättäväksi, ja kaikki luvat ovat vapaaehtoisia. Jos joskus haluat nekin, on olemassa Sordina, täysi versio.</string>
+    <string name="ob2_pc_title">Saanko nähdä yhteystietosi?</string>
+    <string name="ob2_pc_why">Silloin voit sanoa ”soita Annalle” tai ”kirjoita Markukselle”, ja löydän oikean ihmisen. Vapaaehtoista: yhteystiedot pysyvät puhelimessa.</string>
 </resources>

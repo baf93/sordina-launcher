@@ -1506,4 +1506,7 @@
     <string name="hs_remove">Remove</string>
     <string name="hs_names">Names in the car</string>
     <string name="hs_names_hint">Short names fit better in the tiles. Leave empty to use the Home Assistant name.</string>
+    <string name="why_lite">This is Sordina Lite: the same Home, the same look, the same mascot, only lighter. It doesn\'t hold notifications back, doesn\'t brake apps and has no achievements to collect, and every permission is optional. If one day you want those too, there\'s Sordina, the full version.</string>
+    <string name="ob2_pc_title">Can I see your contacts?</string>
+    <string name="ob2_pc_why">Then you can say “call Ana” or “text Mark” and I\'ll find the right person. It\'s optional: your contacts stay on the phone.</string>
 </resources>

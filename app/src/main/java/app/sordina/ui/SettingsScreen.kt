@@ -624,7 +624,9 @@ fun SettingsScreen(
                         PermLine(tr(R.string.s_calendar), tr(R.string.h_p_cal), perms.calendar, Icons.Rounded.CalendarToday) { ops.request(Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR) }
                         PermLine(tr(R.string.perm_location), tr(R.string.h_p_location), granted(Manifest.permission.ACCESS_COARSE_LOCATION), Icons.Rounded.WbSunny) { ops.request(Manifest.permission.ACCESS_COARSE_LOCATION) }
                         // Se Android addormenta Sordina, le notifiche non vengono più smistate
-                        PermLine(tr(R.string.s_battery), tr(R.string.s_battery_hint), SordinaListener.batteryFree(ctx), Icons.Rounded.BatteryChargingFull) { ops.openBatterySettings() }
+                        // Nella Lite conta solo se le leggi: senza, non c'è niente in sottofondo da tenere sveglio
+                        if (!Edition.LITE || perms.listener)
+                            PermLine(tr(R.string.s_battery), tr(R.string.s_battery_hint), SordinaListener.batteryFree(ctx), Icons.Rounded.BatteryChargingFull) { ops.openBatterySettings() }
                         // Facoltativa: freno istantaneo e doppio tocco per spegnere
                         PermLine(tr(R.string.perm_access), tr(R.string.ob_perm_access), perms.access, Icons.Rounded.Accessibility) { SordinaAccess.openSettings(ctx) }
                     }
@@ -697,7 +699,7 @@ private fun CarScreenTabs(prefs: app.sordina.data.Prefs, tick: Int, change: (() 
  * si toglie dalla lista da cui si sceglie ([add] in fondo). L'ordine nuovo si salva quando lasci il dito.
  */
 @Composable
-private fun DragList(labels: List<String>, add: String? = null, onAdd: () -> Unit = {}, onOrder: (List<Int>) -> Unit) {
+internal fun DragList(labels: List<String>, add: String? = null, onAdd: () -> Unit = {}, onOrder: (List<Int>) -> Unit) {
     val c = S.c
     val feel = LocalFeel.current
     val rowH = 58.dp
@@ -1481,12 +1483,17 @@ private fun WhySordina() {
         WhyBody(tr(R.string.why_word))
     }
     WhyCard(tr(R.string.why_idea_t)) { WhyBody(tr(R.string.why_idea)) }
+    // La Lite dice cosa è: la stessa Casa, più leggera, e che c'è anche la versione completa
+    if (Edition.LITE) WhyCard("Sordina Lite") { WhyBody(tr(R.string.why_lite)) }
     Topic(tr(R.string.why_rules_t))
     Group {
-        listOf(
+        // Nella Lite niente aspetta, non c'è il freno né il gioco: restano le regole che valgono anche lì
+        (if (Edition.LITE) listOf(
+            R.string.why_r1_t to R.string.why_r1, R.string.why_r2_t to R.string.why_r2, R.string.why_r6_t to R.string.why_r6,
+        ) else listOf(
             R.string.why_r1_t to R.string.why_r1, R.string.why_r2_t to R.string.why_r2, R.string.why_r3_t to R.string.why_r3,
             R.string.why_r4_t to R.string.why_r4, R.string.why_r5_t to R.string.why_r5, R.string.why_r6_t to R.string.why_r6,
-        ).forEachIndexed { i, (t, b) ->
+        )).forEachIndexed { i, (t, b) ->
             Row(Modifier.fillMaxWidth().background(c.card).padding(horizontal = 16.dp, vertical = 14.dp)) {
                 Text("${i + 1}", Modifier.width(28.dp), style = TextStyle(fontFamily = serif, fontSize = 22.sp, color = c.accent))
                 Column {

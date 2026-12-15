@@ -1501,4 +1501,7 @@
     <string name="hs_remove">Fjern</string>
     <string name="hs_names">Navne i bilen</string>
     <string name="hs_names_hint">Korte navne passer bedre i felterne. Lad feltet stå tomt for at bruge navnet fra Home Assistant.</string>
+    <string name="why_lite">Det her er Sordina Lite: den samme startskærm, det samme udseende, den samme maskot, bare lettere. Den holder ikke notifikationer tilbage, bremser ingen apps og har ingen præstationer at samle, og alle tilladelser er valgfrie. Hvis du en dag også vil have det, findes Sordina, den fulde version.</string>
+    <string name="ob2_pc_title">Må jeg se dine kontakter?</string>
+    <string name="ob2_pc_why">Så kan du sige »ring til Anna« eller »skriv til Mark«, og jeg finder den rigtige person. Valgfrit: dine kontakter bliver på telefonen.</string>
 </resources>

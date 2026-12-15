@@ -114,7 +114,7 @@ import kotlinx.coroutines.launch
 private enum class Step(val part: Int) {
     HI(0),
     WAIT(1), FIND(1), BRAKE(1), ASK(1),
-    P_NOTIF(2), P_HOME(2), P_BATTERY(2), P_SAMSUNG(2), P_POST(2),
+    P_NOTIF(2), P_HOME(2), P_CONTACTS(2), P_BATTERY(2), P_SAMSUNG(2), P_POST(2),
     C_IMPORTANT(3), C_APPS(3), C_PEOPLE(3), C_BRAKE(3), C_HOME(3), C_HA(3),
     DONE(4),
 }
@@ -147,6 +147,8 @@ fun Onboarding(
             when (it) {
                 Step.P_SAMSUNG -> SamsungSleep.isSamsung
                 Step.P_POST -> Build.VERSION.SDK_INT >= 33
+                // Nella completa i contatti si chiedono con le Persone; nella Lite servono per chiamare e scrivere per nome
+                Step.P_CONTACTS -> Edition.LITE
                 else -> true
             }
         }
@@ -173,6 +175,7 @@ fun Onboarding(
         Step.P_BATTERY -> if (!perms.battery) ({ ops.openBatterySettings() }) else null
         Step.P_SAMSUNG -> if (!samsungDone) ({ SamsungSleep.openBattery(ctx); samsungDone = true }) else null
         Step.P_POST -> if (!perms.post) ({ ops.request(Manifest.permission.POST_NOTIFICATIONS) }) else null
+        Step.P_CONTACTS -> if (!perms.contacts) ({ ops.request(Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS) }) else null
         else -> null
     }
     val (label, action) = when {
@@ -180,7 +183,7 @@ fun Onboarding(
         step == Step.HI -> tr(R.string.ob_hi_go) to { next() }
         ask != null -> tr(when (step) {
             Step.P_HOME -> R.string.ob2_home_btn
-            Step.P_POST -> R.string.ob_allow
+            Step.P_POST, Step.P_CONTACTS -> R.string.ob_allow
             else -> R.string.ob2_open_settings
         }) to ask
         // "Non ce l'ho": Home Assistant resta spento; si accende da Impostazioni se lo installi
@@ -221,6 +224,8 @@ fun Onboarding(
                 Step.P_SAMSUNG -> PermStep(R.string.ob2_ps_title, R.string.ob2_ps_why, samsungDone,
                     R.string.ob2_ps_s1, R.string.ob2_ps_s2, R.string.ob2_ps_s3, R.string.ob2_ps_s4, R.string.ob2_back_here)
                 Step.P_POST -> PermStep(R.string.ob2_pp_title, R.string.ob2_pp_why, perms.post,
+                    R.string.ob2_pp_s1, R.string.ob2_pp_s2)
+                Step.P_CONTACTS -> PermStep(R.string.ob2_pc_title, R.string.ob2_pc_why, perms.contacts,
                     R.string.ob2_pp_s1, R.string.ob2_pp_s2)
                 Step.C_IMPORTANT -> Importants(app, ops)
                 Step.C_APPS -> AlwaysApps(app, apps, ops)
@@ -387,7 +392,32 @@ private fun HaStep(app: SordinaApp, ops: Ops, open: Boolean, onYes: () -> Unit) 
         if (!open) Column(Modifier.fillMaxSize(), verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center) {
             Secondary(tr(R.string.ob2_ha_yes), Modifier.fillMaxWidth()) { app.prefs.haEnabled = true; ops.changed(); onYes() }
         } else Column(Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState())) {
-            HaSettings(app, ops) {}
+            // Come in Impostazioni: allarmi, routine e stati si aprono nella loro pagina, e Indietro torna qui
+            var page by remember { mutableStateOf<Triple<String, String, String>?>(null) }
+            val back = { page = null }
+            androidx.activity.compose.BackHandler(enabled = page != null) { back() }
+            when (val p = page) {
+                null -> HaSettings(app, ops,
+                    onAlarm = { id, n -> page = Triple("alarm", id, n) },
+                    onRoutine = { id, n -> page = Triple("routine", id, n) },
+                    onAllRoutines = { page = Triple("routines", "", tr(R.string.routine_all)) },
+                    onStates = { page = Triple("states", "", tr(R.string.hs_add)) },
+                    onOrder = { page = Triple("order", "", tr(R.string.hs_order)) }) {}
+                else -> {
+                    Header(p.third, back)
+                    when (p.first) {
+                        "alarm" -> HaAlarmPage(app, p.second, p.third, onGone = back)
+                        "routine" -> HaRoutinePage(app, p.second, p.third)
+                        "routines" -> HaRoutinesPage(app) { id, n -> page = Triple("routine", id, n) }
+                        "states" -> HaStatesPage(app, onAdded = back)
+                        else -> {
+                            val tiles = carTiles(app)
+                            if (tiles.size >= 2) DragList(tiles.map { it.second }) { o -> app.prefs.carTileOrder = o.map { tiles[it].first }; ops.changed() }
+                            CarTileNames(app)
+                        }
+                    }
+                }
+            }
             Spacer(Modifier.height(8.dp))
         }
     }

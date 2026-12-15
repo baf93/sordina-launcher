@@ -9,4 +9,6 @@
     <string name="access_desc">Sordina Lite bruger kun hjælpefunktioner til to ting: at låse skærmen med et dobbelttryk og at skrive en sætning for dig, hvor apps ikke tager imod den udefra (Home Assistant Assist, Signal). Den ser kun på skærmen i få sekunder, kun i den app, kun når du beder om det. Intet forlader telefonen.</string>
     <string name="ob2_pn_s2">Find Sordina Lite, og tryk på den</string>
     <string name="ob2_ph_s2">Vælg Sordina Lite</string>
+    <string name="why_idea">Telefonen er et vidunderligt instrument, men den spiller altid på fuld styrke. Sordina Lite slukker den ikke og tager den ikke fra dig: i stedet for et gitter af ikoner er der en rolig side. Du siger, hvad du har brug for, gør det, og roen vender tilbage.</string>
+    <string name="ob_perm_contacts">Valgfrit: til at ringe og skrive til folk ved navn</string>
 </resources>

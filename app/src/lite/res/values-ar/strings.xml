@@ -9,4 +9,6 @@
     <string name="access_desc">يستخدم Sordina Lite إمكانية الوصول لأمرين فقط: قفل الشاشة بنقرتين، وكتابة عبارة نيابةً عنك حيث لا تقبلها التطبيقات من الخارج (Assist في Home Assistant وSignal). لا ينظر إلى الشاشة إلا لثوانٍ قليلة، وفي ذلك التطبيق فقط، وعندما تطلب ذلك فقط. لا شيء يغادر الهاتف.</string>
     <string name="ob2_pn_s2">ابحث عن Sordina Lite والمسه</string>
     <string name="ob2_ph_s2">اختر Sordina Lite</string>
+    <string name="why_idea">الهاتف آلة رائعة، لكنه يعزف دائمًا بأعلى صوت. Sordina Lite لا تطفئه ولا تأخذه منك: بدل شبكة الأيقونات هناك صفحة هادئة. تقول ما تحتاجه، تنجزه، ويعود الهدوء.</string>
+    <string name="ob_perm_contacts">اختياري: للاتصال بالأشخاص ومراسلتهم بأسمائهم</string>
 </resources>

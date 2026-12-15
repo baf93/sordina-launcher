@@ -1553,4 +1553,7 @@
     <string name="hs_remove">Usuń</string>
     <string name="hs_names">Nazwy w samochodzie</string>
     <string name="hs_names_hint">Krótkie nazwy lepiej mieszczą się w kafelkach. Zostaw puste, aby użyć nazwy z Home Assistant.</string>
+    <string name="why_lite">To jest Sordina Lite: ten sam ekran główny, ten sam wygląd, ta sama maskotka, tylko lżejsza. Nie zatrzymuje powiadomień, nie hamuje aplikacji i nie ma osiągnięć do zbierania, a każde uprawnienie jest opcjonalne. Jeśli kiedyś zechcesz i tego, jest Sordina, pełna wersja.</string>
+    <string name="ob2_pc_title">Czy mogę zobaczyć twoje kontakty?</string>
+    <string name="ob2_pc_why">Wtedy możesz powiedzieć „zadzwoń do Anny” albo „napisz do Marka”, a ja znajdę właściwą osobę. To opcjonalne: kontakty zostają w telefonie.</string>
 </resources>

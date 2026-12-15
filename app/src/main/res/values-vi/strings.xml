@@ -1476,4 +1476,7 @@
     <string name="hs_remove">Xóa</string>
     <string name="hs_names">Tên trên xe</string>
     <string name="hs_names_hint">Tên ngắn vừa ô hơn. Để trống để dùng tên trong Home Assistant.</string>
+    <string name="why_lite">Đây là Sordina Lite: cùng màn hình chính, cùng giao diện, cùng linh vật, chỉ nhẹ hơn. Không giữ lại thông báo, không phanh ứng dụng, không có thành tích để sưu tầm, và mọi quyền đều không bắt buộc. Nếu một ngày bạn muốn cả những thứ đó, đã có Sordina, phiên bản đầy đủ.</string>
+    <string name="ob2_pc_title">Mình xem danh bạ của bạn được không?</string>
+    <string name="ob2_pc_why">Khi đó bạn có thể nói «gọi cho An» hoặc «nhắn cho Minh» và mình sẽ tìm đúng người. Không bắt buộc: danh bạ vẫn ở trên điện thoại.</string>
 </resources>

@@ -1501,4 +1501,7 @@
     <string name="hs_remove">Verwijderen</string>
     <string name="hs_names">Namen in de auto</string>
     <string name="hs_names_hint">Korte namen passen beter in de tegels. Laat leeg om de naam uit Home Assistant te gebruiken.</string>
+    <string name="why_lite">Dit is Sordina Lite: hetzelfde startscherm, dezelfde stijl, dezelfde mascotte, alleen lichter. Ze houdt geen meldingen vast, remt geen apps af en heeft geen prestaties om te verzamelen, en elke toestemming is optioneel. Wil je dat ooit ook, dan is er Sordina, de volledige versie.</string>
+    <string name="ob2_pc_title">Mag ik je contacten zien?</string>
+    <string name="ob2_pc_why">Dan kun je „bel Anna” of „stuur Mark een bericht” zeggen en vind ik de juiste persoon. Optioneel: je contacten blijven op de telefoon.</string>
 </resources>

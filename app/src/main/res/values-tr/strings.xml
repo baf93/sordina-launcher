@@ -1501,4 +1501,7 @@
     <string name="hs_remove">Kaldır</string>
     <string name="hs_names">Araçtaki adlar</string>
     <string name="hs_names_hint">Kısa adlar kutucuklara daha iyi sığar. Home Assistant adını kullanmak için boş bırak.</string>
+    <string name="why_lite">Bu Sordina Lite: aynı ana ekran, aynı görünüm, aynı maskot, sadece daha hafif. Bildirimleri bekletmez, uygulamaları frenlemez, toplanacak başarımları yoktur ve her izin isteğe bağlıdır. Bir gün bunları da istersen, tam sürüm Sordina var.</string>
+    <string name="ob2_pc_title">Kişilerini görebilir miyim?</string>
+    <string name="ob2_pc_why">Böylece «Ayşe\'yi ara» ya da «Mehmet\'e yaz» diyebilirsin, ben de doğru kişiyi bulurum. İsteğe bağlı: kişilerin telefonda kalır.</string>
 </resources>

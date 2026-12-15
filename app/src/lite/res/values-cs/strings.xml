@@ -9,4 +9,6 @@
     <string name="access_desc">Sordina Lite používá usnadnění jen ke dvěma věcem: zamknout obrazovku dvojitým klepnutím a napsat za tebe větu tam, kde ji aplikace zvenku nepřijmou (Assist v Home Assistantu, Signal). Na obrazovku se dívá jen pár sekund, jen v té aplikaci, jen když o to požádáš. Nic neopustí telefon.</string>
     <string name="ob2_pn_s2">Najdi Sordina Lite a klepni na ni</string>
     <string name="ob2_ph_s2">Vyber Sordina Lite</string>
+    <string name="why_idea">Telefon je úžasný nástroj, ale hraje pořád naplno. Sordina Lite ho nevypíná a nebere ti ho: místo mřížky ikon je tu klidná stránka. Řekneš, co potřebuješ, uděláš to a vrátí se klid.</string>
+    <string name="ob_perm_contacts">Volitelné: k volání a psaní lidem podle jména</string>
 </resources>

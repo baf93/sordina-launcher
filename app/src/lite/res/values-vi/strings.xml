@@ -9,4 +9,6 @@
     <string name="access_desc">Sordina Lite chỉ dùng trợ năng cho hai việc: khóa màn hình bằng cách nhấn đúp, và nhập giúp bạn một câu ở nơi ứng dụng không nhận từ bên ngoài (Assist của Home Assistant, Signal). Nó chỉ nhìn màn hình vài giây, chỉ trong ứng dụng đó, chỉ khi bạn yêu cầu. Không có gì rời khỏi điện thoại.</string>
     <string name="ob2_pn_s2">Tìm Sordina Lite và chạm vào</string>
     <string name="ob2_ph_s2">Chọn Sordina Lite</string>
+    <string name="why_idea">Điện thoại là một nhạc cụ tuyệt vời, nhưng nó luôn vang hết cỡ. Sordina Lite không tắt nó cũng không lấy nó khỏi bạn: thay cho lưới biểu tượng là một trang yên tĩnh. Bạn nói điều mình cần, làm xong, và sự yên tĩnh trở lại.</string>
+    <string name="ob_perm_contacts">Không bắt buộc: để gọi và nhắn tin cho mọi người bằng tên</string>
 </resources>
