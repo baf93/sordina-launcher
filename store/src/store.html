@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <!-- Tutto il materiale del Play Store da una pagina sola: il frammento sceglie cosa disegnare.
      #icon (512×512) · #feature-<lingua> (1024×500) · #shot-<lingua>-1 … 7 (it, en, es, fr, de, pt) (1080×1920)
+     Sordina Lite: lo stesso con "lite-" davanti (#lite-icon, #lite-feature-it, #lite-shot-it-1 … 6), sordina di rame
      Le schermate riproducono l'interfaccia vera (colori, misure in dp, testi dell'app) con dati inventati. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&family=Roboto+Mono:wght@400&family=Fraunces:opsz,wght@9..144,300;9..144,400&display=block" rel="stylesheet">
@@ -174,6 +175,10 @@
   .feature .name { position: absolute; left: 600px; top: 150px; font-family: Fraunces, serif; font-weight: 300; font-size: 104px; letter-spacing: -2px; line-height: 1; }
   .feature .tag { position: absolute; left: 604px; top: 278px; font-size: 30px; line-height: 38px; color: #6E685F; width: 380px; }
 
+  /* Sordina Lite: il bagliore di rame invece che d'ottone, e "Lite" accanto al nome */
+  body.lite .shot .glow { background: radial-gradient(closest-side, rgba(217,138,91,0.22), rgba(217,138,91,0) 70%); }
+  body.lite .feature .glow { background: radial-gradient(closest-side, rgba(217,138,91,0.30), rgba(217,138,91,0) 72%); }
+  .feature .name .lite { font-size: 52px; letter-spacing: 0; margin-left: 14px; color: #B06639; }
   .icon { width: 512px; height: 512px; background: #F2EDE3; display: flex; align-items: center; justify-content: center; }
 </style>
 </head>
@@ -190,6 +195,15 @@
       <path fill="#D85A30" fill-opacity="0.4" d="M-22,12 a5,3 0 1,0 10,0 a5,3 0 1,0 -10,0 M12,12 a5,3 0 1,0 10,0 a5,3 0 1,0 -10,0"/>
       <path fill="#3A2A0E" d="M-11.2,2 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0 M4.8,2 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0"/>
       <path fill="none" stroke="#3A2A0E" stroke-width="2.5" stroke-linecap="round" d="M-6,12 Q0,18 6,12"/>
+    </symbol>
+    <!-- Sordina Lite: la stessa sordina, di rame (app/src/lite/res/drawable/ic_launcher_foreground.xml) -->
+    <symbol id="copper" viewBox="-40 -58 80 102">
+      <path fill="#8A4A26" d="M-3,-54 L3,-54 Q9,-54 9,-48 L9,-46 Q9,-40 3,-40 L-3,-40 Q-9,-40 -9,-46 L-9,-48 Q-9,-54 -3,-54 Z"/>
+      <path fill="#D98A5B" d="M-12,-42 Q0,-46 12,-42 L33,26 Q34,40 0,40 Q-34,40 -33,26 Z"/>
+      <path fill="#B06639" d="M-30,24 Q0,34 30,24 L32,30 Q0,40 -32,30 Z"/>
+      <path fill="#962814" fill-opacity="0.3" d="M-22,12 a5,3 0 1,0 10,0 a5,3 0 1,0 -10,0 M12,12 a5,3 0 1,0 10,0 a5,3 0 1,0 -10,0"/>
+      <path fill="#3B1E0E" d="M-11.2,2 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0 M4.8,2 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0"/>
+      <path fill="none" stroke="#3B1E0E" stroke-width="2.5" stroke-linecap="round" d="M-6,12 Q0,18 6,12"/>
     </symbol>
     <!-- In Casa, sullo sfondo scuro, la sordina è disegnata a tratto -->
     <symbol id="line" viewBox="-40 -58 80 102">
@@ -362,11 +376,70 @@ const T = {
     fSay: 'Nada urgente até as&nbsp;13h', fSmall: 'Sordina', fTag: 'O celular que não te interrompe.',
   },
 };
+// Sordina Lite: solo quello che cambia rispetto a Sordina. Le schermate sono 6: Casa, codice, foto, comandi, auto, privacy
+const LITE_T = {
+  it: {
+    caps: [
+      ['Un launcher calmo e leggero', 'La tua Casa: data, meteo, impegni e una barra per tutto il resto.'],
+      ['Quello che serve, quando serve', 'Il codice da copiare, in un tocco. Se vuoi tu: ogni permesso è facoltativo.'],
+      ['Allarga il fumetto', 'Trascina in su per vedere la foto della notifica.'],
+      ['Dillo, ed è fatto', 'Scrivi o parla: chiama, scrivi, timer, la tua casa.'],
+      ["In auto, solo l'essenziale", 'Navigazione, musica e le tue persone, senza staccare gli occhi dalla strada.'],
+      ['Tutto resta sul telefono', 'Niente server, niente fronzoli: quello che impara resta con te.'],
+    ],
+    carScene: 'In auto',
+    promise: [['person_off', 'Niente account'], ['block', 'Niente pubblicità'], ['toggle_off', 'Ogni permesso facoltativo'], ['code', 'Open source']],
+    fSay: 'Riunione tra 5 minuti', fSmall: 'Calendario', fTag: 'Il launcher calmo, senza fronzoli.',
+  },
+  en: {
+    caps: [
+      ['A calm, light launcher', 'Your Home: date, weather, plans and one bar for everything else.'],
+      ['What you need, when you need it', 'The code to copy, in one tap. Only if you want: every permission is optional.'],
+      ['Swipe up to see more', 'Pictures from notifications, right in the bubble.'],
+      ["Say it, and it's done", 'Type or speak: call, text, timers, your home.'],
+      ['In the car, just the essentials', 'Navigation, music and your people, eyes on the road.'],
+      ['Everything stays on your phone', 'No servers, no frills: what it learns stays with you.'],
+    ],
+    carScene: 'Driving',
+    promise: [['person_off', 'No account'], ['block', 'No ads'], ['toggle_off', 'Every permission optional'], ['code', 'Open source']],
+    fSay: 'Meeting in 5 minutes', fSmall: 'Calendar', fTag: 'The calm launcher, no frills.',
+  },
+  // Altre lingue: le didascalie con null restano quelle di Sordina (foto, comandi, auto, privacy)
+  es: {
+    caps: [['Un launcher tranquilo y ligero', 'Tu pantalla de inicio: fecha, tiempo, planes y una barra para todo lo demás.'],
+      ['Lo que necesitas, cuando lo necesitas', 'El código para copiar, con un toque. Solo si quieres: todos los permisos son opcionales.'], null, null, null, null],
+    carScene: 'En el coche',
+    promise: [['person_off', 'Sin cuenta'], ['block', 'Sin anuncios'], ['toggle_off', 'Permisos opcionales'], ['code', 'Código abierto']],
+    fSay: 'Reunión en 5 minutos', fSmall: 'Calendario', fTag: 'El launcher tranquilo, sin adornos.',
+  },
+  fr: {
+    caps: [['Un launcher calme et léger', 'Votre accueil : date, météo, rendez-vous et une barre pour tout le reste.'],
+      ['Ce qu\'il faut, quand il le faut', 'Le code à copier, en un geste. Seulement si vous voulez : toutes les autorisations sont facultatives.'], null, null, null, null],
+    carScene: 'En voiture',
+    promise: [['person_off', 'Pas de compte'], ['block', 'Pas de pub'], ['toggle_off', 'Autorisations facultatives'], ['code', 'Open source']],
+    fSay: 'Réunion dans 5 minutes', fSmall: 'Agenda', fTag: 'Le launcher apaisé, sans fioritures.',
+  },
+  de: {
+    caps: [['Ein ruhiger, leichter Launcher', 'Dein Startbildschirm: Datum, Wetter, Termine und eine Leiste für alles andere.'],
+      ['Was du brauchst, wenn du es brauchst', 'Der Code zum Kopieren, mit einem Tipp. Nur wenn du willst: jede Berechtigung ist freiwillig.'], null, null, null, null],
+    carScene: 'Im Auto',
+    promise: [['person_off', 'Kein Konto'], ['block', 'Keine Werbung'], ['toggle_off', 'Berechtigungen freiwillig'], ['code', 'Open Source']],
+    fSay: 'Meeting in 5 Minuten', fSmall: 'Kalender', fTag: 'Der ruhige Launcher, ohne Schnickschnack.',
+  },
+  pt: {
+    caps: [['Um launcher calmo e leve', 'Sua tela inicial: data, clima, compromissos e uma barra para todo o resto.'],
+      ['O que você precisa, na hora certa', 'O código para copiar, com um toque. Só se quiser: todas as permissões são opcionais.'], null, null, null, null],
+    carScene: 'No carro',
+    promise: [['person_off', 'Sem conta'], ['block', 'Sem anúncios'], ['toggle_off', 'Permissões opcionais'], ['code', 'Código aberto']],
+    fSay: 'Reunião em 5 minutos', fSmall: 'Calendário', fTag: 'O launcher calmo, sem enfeites.',
+  },
+};
+let LITE = false;
 const FACE = ['#E8A93A', '#9FD3BE', '#A8C5DA', '#F2A7A0', '#CFB194', '#B8A9D9'];
 
 const mi = (n, s = '') => `<span class="mi" style="${s}">${n}</span>`;
 const status = () => `<div class="status"><span>9:41</span><span>${mi('signal_cellular_alt')}${mi('wifi')}${mi('battery_full')}</span></div>`;
-const mascot = (n) => `<div class="mascot" style="color:var(--usoft)"><svg width="44" height="60"><use href="#line"/></svg>${n ? `<div class="badge">${n}</div>` : ''}</div>`;
+const mascot = (n) => { if (LITE) n = 0; return `<div class="mascot" style="color:var(--usoft)"><svg width="44" height="60"><use href="#line"/></svg>${n ? `<div class="badge">${n}</div>` : ''}</div>`; };
 const phone = (cls, inner) => `<div class="phone"><div class="screen"><div class="camera"></div><div class="ui ${cls}">${status()}${inner}</div></div></div>`;
 const caption = (t, i) => `<div class="glow"></div><div class="caption"><h1>${t.caps[i][0]}</h1><p>${t.caps[i][1]}</p></div>`;
 
@@ -403,8 +476,10 @@ const doorPic = () => `<svg viewBox="0 0 300 220" width="100%" style="display:bl
 </svg>`;
 
 function shot(lang, n) {
-  const t = T[lang];
-  const i = n - 1;
+  const t = LITE ? { ...T[lang], ...LITE_T[lang], caps: LITE_T[lang].caps.map((c, k) => c || T[lang].caps[[0, 2, 3, 4, 5, 6][k]]) } : T[lang];
+  // Lite: la pagina Sordina non c'è. Le didascalie della Lite seguono il suo ordine (0…5)
+  const i = LITE ? n - 1 : n - 1;
+  if (LITE) n = [1, 3, 4, 5, 6, 7][n - 1];
   let inner = '';
   if (n === 1) {
     inner = phone('light', `${homeTop(t)}<div class="grow"></div>${searchBar(t)}
@@ -464,24 +539,25 @@ function shot(lang, n) {
       <div class="round">${mi('pause')}</div><div class="round quiet" style="margin-left:6px">${mi('skip_next')}</div></div></div>`);
   } else if (n === 7) {
     return `<div class="shot"><div class="caption"><h1>${t.caps[i][0]}</h1><p>${t.caps[i][1]}</p></div>
-      <div class="glow" style="top:120px"></div><svg style="position:absolute;left:50%;margin-left:-170px;top:560px" width="340" height="434"><use href="#brass"/></svg>
+      <div class="glow" style="top:120px"></div><svg style="position:absolute;left:50%;margin-left:-170px;top:560px" width="340" height="434"><use href="#${LITE ? 'copper' : 'brass'}"/></svg>
       <div class="promise">${t.promise.map(([ic, s]) => `<div>${mi(ic)}${s}</div>`).join('')}</div></div>`;
   }
   return `<div class="shot">${caption(t, i)}${inner}</div>`;
 }
 
 function feature(lang) {
-  const t = T[lang];
+  const t = LITE ? { ...T[lang], ...LITE_T[lang] } : T[lang];
   return `<div class="feature"><div class="glow"></div>
-    <svg style="position:absolute;left:70px;top:96px" width="230" height="294"><use href="#brass"/></svg>
+    <svg style="position:absolute;left:70px;top:96px" width="230" height="294"><use href="#${LITE ? 'copper' : 'brass'}"/></svg>
     <div class="say"><small>${t.fSmall}</small>${t.fSay}</div>
-    <div class="name">Sordina</div><div class="tag">${t.fTag}</div></div>`;
+    <div class="name">Sordina${LITE ? '<span class="lite">Lite</span>' : ''}</div><div class="tag">${t.fTag}</div></div>`;
 }
 
 // L'icona per Play: la stessa dell'app (fondo carta, sordina al centro, 60% della zona sicura). Play la ritaglia da sé.
-const icon = () => `<div class="icon"><svg width="300" height="383" style="margin-top:20px"><use href="#brass"/></svg></div>`;
+const icon = () => `<div class="icon"><svg width="300" height="383" style="margin-top:20px"><use href="#${LITE ? 'copper' : 'brass'}"/></svg></div>`;
 
-const h = location.hash.slice(1);
+let h = location.hash.slice(1);
+if (h.startsWith('lite-')) { LITE = true; h = h.slice(5); document.body.classList.add('lite'); }
 let html = '';
 if (h === 'icon') html = icon();
 else if (h.startsWith('feature-')) html = feature(h.split('-')[1]);
