@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob2_pn_title">Några fler bubblor?</string>
+    <string name="ob2_pn_why">Om du låter mig se dina aviseringar visas även verifieringskoder, missade samtal, musik, paket och planer från meddelanden bredvid dämparen. Det är valfritt: aviseringarna stannar där de är, jag håller inte tillbaka någon.</string>
+    <string name="ob2_need_notif">Utan det inga koder, missade samtal eller musik i bubblorna</string>
+    <string name="ob_perm_notif">Valfritt: koder, missade samtal och musik i bubblorna</string>
+    <string name="ob_perm_access">Valfritt: dubbeltryck för att låsa och skriva i Assist eller Signal</string>
+    <string name="s_battery_hint">Om Android begränsar den kan bubblorna från aviseringar sluta</string>
+    <string name="access_desc">Sordina Lite använder tillgänglighet till bara två saker: att låsa skärmen med ett dubbeltryck och att skriva en mening åt dig där appar inte tar emot den utifrån (Home Assistant Assist, Signal). Den tittar bara på skärmen i några sekunder, bara i den appen, bara när du ber om det. Inget lämnar telefonen.</string>
+    <string name="ob2_pn_s2">Leta upp Sordina Lite och tryck</string>
+    <string name="ob2_ph_s2">Välj Sordina Lite</string>
+</resources>

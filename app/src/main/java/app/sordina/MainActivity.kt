@@ -374,7 +374,7 @@ class MainActivity : ComponentActivity(), Ops {
             (apps.firstOrNull { it.packageName == pkg } ?: catalog.load().firstOrNull { it.packageName == pkg })?.let { brakeTarget = it; screen = Screen.BRAKE; return }
         }
         when {
-            intent?.action == ACTION_WAITING -> { screen = Screen.SORDINA }
+            intent?.action == ACTION_WAITING -> { if (!Edition.LITE) screen = Screen.SORDINA }
             intent?.action == ACTION_CALENDAR -> {
                 calStart = CalStart(begin = intent.getLongExtra(EXTRA_BEGIN, 0L).takeIf { it > 0 }, title = intent.getStringExtra(EXTRA_TITLE))
                 screen = Screen.CALENDAR
@@ -512,7 +512,9 @@ class MainActivity : ComponentActivity(), Ops {
     internal fun checkHealth() {
         if (!prefs.onboarded) { health = null; return }
         // La batteria la si chiede una volta: se dici di no, non si insiste in Casa (resta nelle Impostazioni)
+        // Nella Lite l'accesso alle notifiche è facoltativo: senza, non manca niente; con, si controlla che funzioni
         health = SordinaListener.health(this)?.takeIf { it != Health.BATTERY || !prefs.batteryAsked }
+            ?.takeIf { !Edition.LITE || (it != Health.NO_ACCESS && perms.listener) }
     }
 
     internal fun isDefaultHome(): Boolean {

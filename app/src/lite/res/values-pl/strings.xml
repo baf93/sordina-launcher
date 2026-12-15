@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob2_pn_title">Kilka dymków więcej?</string>
+    <string name="ob2_pn_why">Jeśli pozwolisz mi widzieć powiadomienia, obok tłumika pojawią się też kody weryfikacyjne, nieodebrane połączenia, muzyka, paczki i plany z wiadomości. To opcjonalne: powiadomienia zostają tam, gdzie są, żadnego nie wstrzymuję.</string>
+    <string name="ob2_need_notif">Bez tego nie będzie kodów, nieodebranych połączeń ani muzyki w dymkach</string>
+    <string name="ob_perm_notif">Opcjonalnie: kody, nieodebrane połączenia i muzyka w dymkach</string>
+    <string name="ob_perm_access">Opcjonalnie: dwukrotne dotknięcie, by zablokować, i pisanie w Assist lub Signal</string>
+    <string name="s_battery_hint">Jeśli Android ją ograniczy, dymki z powiadomień mogą przestać działać</string>
+    <string name="access_desc">Sordina Lite używa ułatwień dostępu tylko do dwóch rzeczy: blokowania ekranu dwukrotnym dotknięciem i wpisywania za ciebie zdania tam, gdzie aplikacje nie przyjmują go z zewnątrz (Assist Home Assistant, Signal). Patrzy na ekran tylko przez kilka sekund, tylko w tej aplikacji, tylko gdy o to poprosisz. Nic nie opuszcza telefonu.</string>
+    <string name="ob2_pn_s2">Znajdź Sordina Lite i dotknij</string>
+    <string name="ob2_ph_s2">Wybierz Sordina Lite</string>
+</resources>

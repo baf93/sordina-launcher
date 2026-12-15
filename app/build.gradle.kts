@@ -45,12 +45,26 @@ android {
             matchingFallbacks += "release"
         }
     }
+    // Due app dallo stesso codice: Sordina (full) e Sordina Lite, senza pagina Sordina, freno e imprese.
+    // Nella Lite ogni permesso è facoltativo: se lo dai compaiono le sue funzioni, se no non ci sono
+    flavorDimensions += "edition"
+    productFlavors {
+        create("full") {
+            dimension = "edition"
+            buildConfigField("boolean", "LITE", "false")
+        }
+        create("lite") {
+            dimension = "edition"
+            applicationIdSuffix = ".lite"
+            buildConfigField("boolean", "LITE", "true")
+        }
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
 }
 
 dependencies {

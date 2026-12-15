@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob2_pn_title">Birkaç baloncuk daha?</string>
+    <string name="ob2_pn_why">Bildirimlerini görmeme izin verirsen, susturucunun yanında doğrulama kodları, cevapsız aramalar, müzik, kargolar ve mesajlardaki planlar da görünür. İsteğe bağlı: bildirimlerin oldukları yerde kalır, hiçbirini bekletmem.</string>
+    <string name="ob2_need_notif">Bu olmadan baloncuklarda kod, cevapsız arama ya da müzik olmaz</string>
+    <string name="ob_perm_notif">İsteğe bağlı: baloncuklarda kodlar, cevapsız aramalar ve müzik</string>
+    <string name="ob_perm_access">İsteğe bağlı: kilitlemek için çift dokunma ve Assist ya da Signal\'e yazma</string>
+    <string name="s_battery_hint">Android onu kısıtlarsa bildirimlerden gelen baloncuklar durabilir</string>
+    <string name="access_desc">Sordina Lite erişilebilirliği yalnızca iki şey için kullanır: ekranı çift dokunarak kilitlemek ve uygulamaların dışarıdan kabul etmediği yerlere senin yerine bir cümle yazmak (Home Assistant Assist, Signal). Ekrana yalnızca birkaç saniye, yalnızca o uygulamada ve yalnızca sen istediğinde bakar. Telefondan hiçbir şey çıkmaz.</string>
+    <string name="ob2_pn_s2">Sordina Lite\'yı bul ve dokun</string>
+    <string name="ob2_ph_s2">Sordina Lite\'yı seç</string>
+</resources>

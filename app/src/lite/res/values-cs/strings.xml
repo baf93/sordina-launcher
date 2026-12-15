@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob2_pn_title">Pár bublin navíc?</string>
+    <string name="ob2_pn_why">Když mi dovolíš vidět oznámení, vedle dusítka se objeví i ověřovací kódy, zmeškané hovory, hudba, balíky a plány ze zpráv. Je to volitelné: oznámení zůstanou, kde jsou, žádné nezadržím.</string>
+    <string name="ob2_need_notif">Bez toho nebudou v bublinách kódy, zmeškané hovory ani hudba</string>
+    <string name="ob_perm_notif">Volitelné: kódy, zmeškané hovory a hudba v bublinách</string>
+    <string name="ob_perm_access">Volitelné: dvojité klepnutí pro zamčení a psaní do Assist nebo Signalu</string>
+    <string name="s_battery_hint">Když ji Android omezí, bubliny z oznámení se můžou zastavit</string>
+    <string name="access_desc">Sordina Lite používá usnadnění jen ke dvěma věcem: zamknout obrazovku dvojitým klepnutím a napsat za tebe větu tam, kde ji aplikace zvenku nepřijmou (Assist v Home Assistantu, Signal). Na obrazovku se dívá jen pár sekund, jen v té aplikaci, jen když o to požádáš. Nic neopustí telefon.</string>
+    <string name="ob2_pn_s2">Najdi Sordina Lite a klepni na ni</string>
+    <string name="ob2_ph_s2">Vyber Sordina Lite</string>
+</resources>

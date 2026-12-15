@@ -158,7 +158,7 @@ internal fun MainActivity.refreshExtras() {
         }
         weatherNow = app.weather.now()
         // Le imprese: al massimo ogni dieci minuti, e quelle nuove saltano fuori in Casa
-        if (t - medalsAt > 10 * 60_000L) {
+        if (!Edition.LITE && t - medalsAt > 10 * 60_000L) {
             medalsAt = t
             runCatching { app.habits.newMedals(fresh = true) }.getOrNull()?.takeIf { it.isNotEmpty() }?.let { celebrate = it }
         }

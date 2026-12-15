@@ -2,6 +2,8 @@
 
 package app.sordina.ui.apps
 
+import app.sordina.Edition
+
 import app.sordina.ui.LocalFeel
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.ui.draw.drawBehind
@@ -86,7 +88,7 @@ fun AllAppsScreen(
     onTogglePin: (AppEntry) -> Unit = {},
     icon: ((AppEntry) -> androidx.compose.ui.graphics.ImageBitmap?)? = null,
     cachedIcon: (AppEntry) -> androidx.compose.ui.graphics.ImageBitmap? = { null },
-    /** Solo le nascoste (da Impostazioni › Freno, dopo l'impronta): tenendo premuto c'è Mostra al posto di Nascondi */
+    /** Solo le nascoste (da Impostazioni › Ricerca, dopo l'impronta): tenendo premuto c'è Mostra al posto di Nascondi */
     showHidden: Boolean = false,
 ) {
     val c = S.c
@@ -139,7 +141,7 @@ fun AllAppsScreen(
                     item { Text(tr(R.string.apps_lavoro), Modifier.padding(top = 26.dp, bottom = 2.dp), style = TextStyle(fontSize = 26.sp, color = c.accent)) }
                     items(work, key = { "w_" + it.key }) { AppRow(it, icon, cachedIcon, showHidden, onLaunch, onInfo, onUninstall, onToggleHidden, isBraked, onToggleBrake, isPinned, onTogglePin) }
                 }
-                // Le nascoste qui non ci sono, nemmeno come numero: stanno in Impostazioni › Freno, dietro l'impronta
+                // Le nascoste qui non ci sono, nemmeno come numero: stanno in Impostazioni › Ricerca, dietro l'impronta
                 if (showHidden && visible.isEmpty() && work.isEmpty() && filter.isBlank()) item {
                     Text(tr(R.string.hidden_none), Modifier.padding(top = 24.dp), style = TextStyle(fontSize = 17.sp, color = c.soft))
                 }
@@ -225,7 +227,7 @@ private fun AppRow(
         if (menu) Sheet(app.label, onDismiss = { menu = false }, leading = remember(app.key) { cachedIcon(app) }?.let { b -> { androidx.compose.foundation.Image(b, null, Modifier.size(28.dp)) } }) {
             // Una nascosta non viene mai proposta: fissarla non serve
             if (!isHidden) SheetRow(if (isPinned(app)) tr(R.string.unpin) else tr(R.string.pin), Icons.Rounded.PushPin) { menu = false; onTogglePin(app) }
-            SheetRow(if (isBraked(app)) tr(R.string.unbrake) else tr(R.string.brake), Icons.Rounded.PanTool) { menu = false; onToggleBrake(app) }
+            if (!Edition.LITE) SheetRow(if (isBraked(app)) tr(R.string.unbrake) else tr(R.string.brake), Icons.Rounded.PanTool) { menu = false; onToggleBrake(app) }
             SheetRow(if (isHidden) tr(R.string.show_in_list) else tr(R.string.hide_from_list), if (isHidden) Icons.Rounded.Visibility else Icons.Rounded.VisibilityOff) { menu = false; onToggleHidden(app) }
             SheetRow(tr(R.string.app_info), Icons.Rounded.Info) { menu = false; onInfo(app) }
             SheetRow(tr(R.string.uninstall), Icons.Rounded.DeleteOutline) { menu = false; onUninstall(app) }

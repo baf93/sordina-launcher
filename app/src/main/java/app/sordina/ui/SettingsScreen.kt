@@ -1,5 +1,7 @@
 package app.sordina.ui
 
+import app.sordina.Edition
+
 import app.sordina.service.CalendarReminders
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.EditCalendar
@@ -126,7 +128,7 @@ private enum class Sub(val parent: String?) {
     MAIN(null),
     NOTIF("MAIN"), HOME("MAIN"), BRAKE("MAIN"), SEARCH("MAIN"), THEMES("MAIN"), GENERAL("MAIN"), PROGRESS("MAIN"),
     PEOPLE("NOTIF"), TODAY("NOTIF"), ALWAYS("NOTIF"), TRAY("NOTIF"), KINDS("NOTIF"), ORDER("NOTIF"), SECURITY("NOTIF"), CAR("HOME"),
-    BRAKED("BRAKE"), HIDDEN("BRAKE"), MASCOTS("HOME"), PINNED("SEARCH"), EXCLUDED("SEARCH"), HA("MAIN"), HA_ALARM("HA"), HA_ROUTINE("HA"), HA_ROUTINES("HA"), HA_STATES("HA"), HA_ORDER("HA"), CAR_APPS("CAR"), CAR_PEOPLE("CAR"), PERMS("GENERAL"), CREDITS("GENERAL"), LANG("GENERAL"), FAULTS("GENERAL"), WHY("GENERAL"),
+    BRAKED("BRAKE"), HIDDEN("SEARCH"), MASCOTS("HOME"), PINNED("SEARCH"), EXCLUDED("SEARCH"), HA("MAIN"), HA_ALARM("HA"), HA_ROUTINE("HA"), HA_ROUTINES("HA"), HA_STATES("HA"), HA_ORDER("HA"), CAR_APPS("CAR"), CAR_PEOPLE("CAR"), PERMS("GENERAL"), CREDITS("GENERAL"), LANG("GENERAL"), FAULTS("GENERAL"), WHY("GENERAL"),
 }
 
 private fun hm(min: Int) = Moments.fmt(min)
@@ -213,23 +215,36 @@ fun SettingsScreen(
                 // ── In cima: cosa manca, poi i sei argomenti
                 Sub.MAIN -> Page(tr(R.string.s_settings), null, onBack, scrollOf(Sub.MAIN)) {
                     val free = SordinaListener.batteryFree(ctx)
-                    if (!perms.listener || !perms.home || !free) {
+                    // Nella Lite le notifiche sono facoltative: non mancano, e senza di loro la batteria non conta
+                    val needListener = !Edition.LITE && !perms.listener
+                    val needBattery = !free && (!Edition.LITE || perms.listener)
+                    if (needListener || !perms.home || needBattery) {
                         Topic(tr(R.string.s_fix))
                         Group {
-                            if (!perms.listener) Line(tr(R.string.perm_notifications), tr(R.string.grant), tr(R.string.ob_perm_notif), Icons.Rounded.Notifications) { ops.openListenerSettings() }
+                            if (needListener) Line(tr(R.string.perm_notifications), tr(R.string.grant), tr(R.string.ob_perm_notif), Icons.Rounded.Notifications) { ops.openListenerSettings() }
                             if (!perms.home) Line(tr(R.string.perm_home), tr(R.string.grant), null, Icons.Rounded.Home) { ops.openHomeSettings() }
-                            if (!free) Line(tr(R.string.s_battery), tr(R.string.s_battery_limited), tr(R.string.s_battery_hint), Icons.Rounded.BatteryChargingFull) { ops.openBatterySettings() }
+                            if (needBattery) Line(tr(R.string.s_battery), tr(R.string.s_battery_limited), tr(R.string.s_battery_hint), Icons.Rounded.BatteryChargingFull) { ops.openBatterySettings() }
                         }
                         Spacer(Modifier.height(18.dp))
                     } else Spacer(Modifier.height(10.dp))
-                    TopicCard(tr(R.string.t_progress), tr(R.string.t_progress_d), Icons.Rounded.EmojiEvents) { sub = Sub.PROGRESS }
-                    TopicCard(tr(R.string.perm_notifications), tr(R.string.t_notif_d), Icons.Rounded.NotificationsActive) { sub = Sub.NOTIF }
-                    TopicCard(tr(R.string.s_brake), tr(R.string.t_brake_d), Icons.Rounded.PanTool) { sub = Sub.BRAKE }
+                    // Nella Lite non ci sono imprese, notifiche in attesa né freno
+                    if (!Edition.LITE) {
+                        TopicCard(tr(R.string.t_progress), tr(R.string.t_progress_d), Icons.Rounded.EmojiEvents) { sub = Sub.PROGRESS }
+                        TopicCard(tr(R.string.perm_notifications), tr(R.string.t_notif_d), Icons.Rounded.NotificationsActive) { sub = Sub.NOTIF }
+                        TopicCard(tr(R.string.s_brake), tr(R.string.t_brake_d), Icons.Rounded.PanTool) { sub = Sub.BRAKE }
+                    }
                     TopicCard(tr(R.string.perm_home), tr(R.string.t_home_d), Icons.Rounded.Home) { sub = Sub.HOME }
                     TopicCard(tr(R.string.t_themes), tr(R.string.t_themes_d), Icons.Rounded.Palette) { sub = Sub.THEMES }
                     TopicCard(tr(R.string.s_search), tr(R.string.t_search_d), Icons.Rounded.Search) { sub = Sub.SEARCH }
                     TopicCard(tr(R.string.s_ha), tr(R.string.t_ha_d), Icons.Rounded.Lightbulb) { sub = Sub.HA }
                     TopicCard(tr(R.string.t_general), tr(R.string.t_general_d), Icons.Rounded.Tune) { sub = Sub.GENERAL }
+                    // Nella Lite i fumetti dalle notifiche si accendono da qui: facoltativi, senza insistere
+                    if (Edition.LITE) {
+                        Spacer(Modifier.height(18.dp))
+                        Group {
+                            PermLine(tr(R.string.perm_notifications), tr(R.string.ob_perm_notif), perms.listener, Icons.Rounded.Notifications) { ops.openListenerSettings() }
+                        }
+                    }
                 }
 
                 // ── Notifiche: tutto aspetta in Sordina, tranne. Dal generico allo specifico
@@ -372,13 +387,6 @@ fun SettingsScreen(
                             }
                         }
                     }
-                    // In fondo, senza dire quante sono: le app nascoste, dietro impronta o PIN
-                    Spacer(Modifier.height(26.dp))
-                    Group {
-                        Line(tr(R.string.hidden_apps), hint = tr(R.string.hidden_apps_hint), icon = Icons.Rounded.Lock) {
-                            ops.unlock(tr(R.string.hidden_apps)) { sub = Sub.HIDDEN }
-                        }
-                    }
                 }
 
                 // ── App nascoste: si aprono da qui o si rimettono nell'elenco. Uscendo da Sordina si richiude
@@ -407,6 +415,13 @@ fun SettingsScreen(
                     // Le app escluse: mai proposte
                     Topic(tr(R.string.s_excluded))
                     AppKeys(prefs.excluded.toList(), apps, onRemove = { k -> change { prefs.excluded = prefs.excluded - k } }, add = tr(R.string.n_add_app)) { sub = Sub.EXCLUDED }
+                    // In fondo, senza dire quante sono: le app nascoste, dietro impronta o PIN
+                    Spacer(Modifier.height(26.dp))
+                    Group {
+                        Line(tr(R.string.hidden_apps), hint = tr(R.string.hidden_apps_hint), icon = Icons.Rounded.Lock) {
+                            ops.unlock(tr(R.string.hidden_apps)) { sub = Sub.HIDDEN }
+                        }
+                    }
                 }
 
                 Sub.THEMES -> Page(tr(R.string.t_themes), null, back, scrollOf(page)) {

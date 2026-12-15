@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob2_pn_title">هل تريد بعض الفقاعات الإضافية؟</string>
+    <string name="ob2_pn_why">إذا سمحت لي برؤية إشعاراتك، فستظهر بجانب الكاتمة أيضًا رموز التحقق والمكالمات الفائتة والموسيقى والطرود والخطط الموجودة في الرسائل. هذا اختياري: تبقى إشعاراتك في مكانها، ولا أحجب أيًّا منها.</string>
+    <string name="ob2_need_notif">من دونه لن تظهر في الفقاعات رموز أو مكالمات فائتة أو موسيقى</string>
+    <string name="ob_perm_notif">اختياري: الرموز والمكالمات الفائتة والموسيقى في الفقاعات</string>
+    <string name="ob_perm_access">اختياري: نقرتان للقفل والكتابة في Assist أو Signal</string>
+    <string name="s_battery_hint">إذا قيّدها Android فقد تتوقف الفقاعات القادمة من الإشعارات</string>
+    <string name="access_desc">يستخدم Sordina Lite إمكانية الوصول لأمرين فقط: قفل الشاشة بنقرتين، وكتابة عبارة نيابةً عنك حيث لا تقبلها التطبيقات من الخارج (Assist في Home Assistant وSignal). لا ينظر إلى الشاشة إلا لثوانٍ قليلة، وفي ذلك التطبيق فقط، وعندما تطلب ذلك فقط. لا شيء يغادر الهاتف.</string>
+    <string name="ob2_pn_s2">ابحث عن Sordina Lite والمسه</string>
+    <string name="ob2_ph_s2">اختر Sordina Lite</string>
+</resources>

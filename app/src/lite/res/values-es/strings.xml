@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob2_pn_title">¿Unos bocadillos más?</string>
+    <string name="ob2_pn_why">Si me dejas ver tus notificaciones, junto a la sordina aparecen también códigos de verificación, llamadas perdidas, música, paquetes y planes de los mensajes. Es opcional: tus notificaciones siguen donde están, no retengo ninguna.</string>
+    <string name="ob2_need_notif">Sin esto, no hay códigos, llamadas perdidas ni música en los bocadillos</string>
+    <string name="ob_perm_notif">Opcional: códigos, llamadas perdidas y música en los bocadillos</string>
+    <string name="ob_perm_access">Opcional: doble toque para bloquear y escribir en Assist o Signal</string>
+    <string name="s_battery_hint">Si Android la limita, los bocadillos de las notificaciones pueden detenerse</string>
+    <string name="access_desc">Sordina Lite usa la accesibilidad solo para dos cosas: bloquear la pantalla con un doble toque y escribir por ti una frase donde las apps no la aceptan desde fuera (Assist de Home Assistant, Signal). Mira la pantalla solo unos segundos, solo en esa app, solo cuando se lo pides. Nada sale del teléfono.</string>
+    <string name="ob2_pn_s2">Busca Sordina Lite y tócala</string>
+    <string name="ob2_ph_s2">Elige Sordina Lite</string>
+</resources>

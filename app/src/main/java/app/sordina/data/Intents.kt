@@ -1,5 +1,7 @@
 package app.sordina.data
 
+import app.sordina.Edition
+
 import app.sordina.R
 import app.sordina.tr
 import app.sordina.SordinaApp
@@ -522,6 +524,8 @@ class Intents(
     }
 
     private fun quiet(nw: List<String>, nq: String): Candidate? {
+        // Nella Lite non c'è il silenzio a tempo: "sordina" resta una parola qualunque
+        if (Edition.LITE) return null
         val words = setOf("sordina", "silenzio", "concentrazione", "focus", "silenzia", "zitto", "quiet", "silence", "mute",
             "silencio", "concentracion", "concentration", "ruhe", "konzentration", "stumm", "concentracao")
         val dnd = listOf("non disturbare", "modalita silenziosa", "do not disturb", "no molestar", "ne pas deranger", "nicht storen", "nao perturbe", "nao incomodar")

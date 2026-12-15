@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob2_pn_title">Thêm vài bong bóng nữa nhé?</string>
+    <string name="ob2_pn_why">Nếu bạn cho tôi xem thông báo, bên cạnh chiếc giảm âm sẽ có thêm mã xác minh, cuộc gọi nhỡ, nhạc, bưu kiện và kế hoạch trong tin nhắn. Việc này là tùy chọn: thông báo vẫn ở nguyên chỗ cũ, tôi không giữ lại cái nào.</string>
+    <string name="ob2_need_notif">Không có quyền này thì bong bóng không có mã, cuộc gọi nhỡ hay nhạc</string>
+    <string name="ob_perm_notif">Tùy chọn: mã, cuộc gọi nhỡ và nhạc trong bong bóng</string>
+    <string name="ob_perm_access">Tùy chọn: nhấn đúp để khóa và nhập vào Assist hoặc Signal</string>
+    <string name="s_battery_hint">Nếu Android giới hạn, bong bóng từ thông báo có thể dừng</string>
+    <string name="access_desc">Sordina Lite chỉ dùng trợ năng cho hai việc: khóa màn hình bằng cách nhấn đúp, và nhập giúp bạn một câu ở nơi ứng dụng không nhận từ bên ngoài (Assist của Home Assistant, Signal). Nó chỉ nhìn màn hình vài giây, chỉ trong ứng dụng đó, chỉ khi bạn yêu cầu. Không có gì rời khỏi điện thoại.</string>
+    <string name="ob2_pn_s2">Tìm Sordina Lite và chạm vào</string>
+    <string name="ob2_ph_s2">Chọn Sordina Lite</string>
+</resources>

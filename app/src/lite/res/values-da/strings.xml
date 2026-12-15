@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob2_pn_title">Et par bobler mere?</string>
+    <string name="ob2_pn_why">Hvis du lader mig se dine notifikationer, dukker der også bekræftelseskoder, ubesvarede opkald, musik, pakker og planer fra beskeder op ved siden af lyddæmperen. Det er valgfrit: dine notifikationer bliver, hvor de er, jeg holder ingen tilbage.</string>
+    <string name="ob2_need_notif">Uden det ingen koder, ubesvarede opkald eller musik i boblerne</string>
+    <string name="ob_perm_notif">Valgfrit: koder, ubesvarede opkald og musik i boblerne</string>
+    <string name="ob_perm_access">Valgfrit: dobbelttryk for at låse og skrive i Assist eller Signal</string>
+    <string name="s_battery_hint">Hvis Android begrænser den, kan boblerne fra notifikationer stoppe</string>
+    <string name="access_desc">Sordina Lite bruger kun hjælpefunktioner til to ting: at låse skærmen med et dobbelttryk og at skrive en sætning for dig, hvor apps ikke tager imod den udefra (Home Assistant Assist, Signal). Den ser kun på skærmen i få sekunder, kun i den app, kun når du beder om det. Intet forlader telefonen.</string>
+    <string name="ob2_pn_s2">Find Sordina Lite, og tryk på den</string>
+    <string name="ob2_ph_s2">Vælg Sordina Lite</string>
+</resources>

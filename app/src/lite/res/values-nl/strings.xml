@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob2_pn_title">Een paar ballonnen meer?</string>
+    <string name="ob2_pn_why">Als ik je meldingen mag zien, verschijnen naast de demper ook verificatiecodes, gemiste oproepen, muziek, pakketten en plannen uit berichten. Het is optioneel: je meldingen blijven waar ze zijn, ik houd er geen tegen.</string>
+    <string name="ob2_need_notif">Zonder dit geen codes, gemiste oproepen of muziek in de ballonnen</string>
+    <string name="ob_perm_notif">Optioneel: codes, gemiste oproepen en muziek in de ballonnen</string>
+    <string name="ob_perm_access">Optioneel: dubbeltikken om te vergrendelen en typen in Assist of Signal</string>
+    <string name="s_battery_hint">Als Android haar beperkt, kunnen de ballonnen uit meldingen stoppen</string>
+    <string name="access_desc">Sordina Lite gebruikt toegankelijkheid voor maar twee dingen: het scherm vergrendelen met dubbeltikken en voor jou een zin typen waar apps die niet van buitenaf aannemen (Home Assistant Assist, Signal). Het kijkt maar een paar seconden naar het scherm, alleen in die app, alleen als je erom vraagt. Niets verlaat de telefoon.</string>
+    <string name="ob2_pn_s2">Zoek Sordina Lite en tik erop</string>
+    <string name="ob2_ph_s2">Kies Sordina Lite</string>
+</resources>

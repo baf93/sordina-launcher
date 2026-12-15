@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob2_pn_title">要多幾個氣泡嗎？</string>
+    <string name="ob2_pn_why">如果你允許我查看通知，弱音器旁邊還會出現驗證碼、未接來電、音樂、包裹和訊息裡的安排。這是選擇性的：通知都留在原處，我不會扣下任何一則。</string>
+    <string name="ob2_need_notif">沒有它，氣泡裡就沒有驗證碼、未接來電和音樂</string>
+    <string name="ob_perm_notif">選用：氣泡中的驗證碼、未接來電和音樂</string>
+    <string name="ob_perm_access">選用：輕觸兩下鎖定螢幕，以及在 Assist 或 Signal 中輸入</string>
+    <string name="s_battery_hint">如果 Android 限制它，來自通知的氣泡可能會停止</string>
+    <string name="access_desc">Sordina Lite 只把無障礙功能用於兩件事：輕觸兩下鎖定螢幕，以及在不接受外部輸入的應用程式（Home Assistant Assist、Signal）中替你輸入一句話。它只在那個應用程式裡、只在你要求時、只看幾秒鐘螢幕。任何內容都不會離開手機。</string>
+    <string name="ob2_pn_s2">找到 Sordina Lite 並輕觸</string>
+    <string name="ob2_ph_s2">選擇 Sordina Lite</string>
+</resources>

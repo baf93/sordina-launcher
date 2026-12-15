@@ -1,5 +1,7 @@
 package app.sordina.data
 
+import app.sordina.Edition
+
 import app.sordina.R
 import app.sordina.tr
 
@@ -520,7 +522,7 @@ class Prefs(context: Context) {
         get() = sp.getBoolean("brakeSuggested", false)
         set(v) = put { putBoolean("brakeSuggested", v) }
     var braked: Set<String>
-        get() = sp.getStringSet("braked", emptySet())!!.toSet()
+        get() = if (Edition.LITE) emptySet() else sp.getStringSet("braked", emptySet())!!.toSet()
         set(v) {
             put { putStringSet("braked", v) }
             // Frenata: non è più fra le app che passano (il freno vince comunque, così le liste dicono il vero)

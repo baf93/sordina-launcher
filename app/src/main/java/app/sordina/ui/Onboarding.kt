@@ -1,5 +1,7 @@
 package app.sordina.ui
 
+import app.sordina.Edition
+
 import app.sordina.data.Backup
 import app.sordina.ui.home.BubbleShape
 import app.sordina.tr
@@ -117,6 +119,9 @@ private enum class Step(val part: Int) {
     DONE(4),
 }
 
+private val LITE_SKIP = setOf(Step.WAIT, Step.FIND, Step.BRAKE, Step.P_BATTERY, Step.P_SAMSUNG, Step.P_POST,
+    Step.C_IMPORTANT, Step.C_APPS, Step.C_PEOPLE, Step.C_BRAKE)
+
 /**
  * Primo avvio. Una cosa per schermata: in alto l'onda che si calma a ogni passo e dove sei ("Permessi · 2 di 4"),
  * poi il titolo, una frase e al centro quello che serve vedere. I permessi si chiedono uno alla volta, dicendo
@@ -136,6 +141,9 @@ fun Onboarding(
 ) {
     val steps = remember {
         Step.entries.filter {
+            // Nella Lite niente aspetta e non c'è il freno: restano il saluto, i comandi, la Home, i fumetti
+            // dalle notifiche (facoltativi) e le scelte di Casa. Batteria e avvisi di Sordina si chiedono solo se servono
+            if (Edition.LITE && it in LITE_SKIP) return@filter false
             when (it) {
                 Step.P_SAMSUNG -> SamsungSleep.isSamsung
                 Step.P_POST -> Build.VERSION.SDK_INT >= 33
@@ -847,19 +855,22 @@ private fun AllSet(app: SordinaApp, apps: List<AppEntry>, perms: PermState, ops:
         Spacer(Modifier.height(10.dp))
         androidx.compose.material3.Text(tr(R.string.ob2_done_sub), style = androidx.compose.ui.text.TextStyle(fontSize = 15.sp, lineHeight = 21.sp, color = c.soft))
         Spacer(Modifier.height(16.dp))
-        Summary(tr(R.string.ob2_sum_pass), if (pass.isEmpty()) tr(R.string.ob2_sum_pass_none) else tr(R.string.ob2_sum_pass_some, names(pass)))
-        Summary(tr(R.string.ob2_sum_brake), if (braked.isEmpty()) tr(R.string.ob2_sum_none) else names(braked))
+        if (!Edition.LITE) {
+            Summary(tr(R.string.ob2_sum_pass), if (pass.isEmpty()) tr(R.string.ob2_sum_pass_none) else tr(R.string.ob2_sum_pass_some, names(pass)))
+            Summary(tr(R.string.ob2_sum_brake), if (braked.isEmpty()) tr(R.string.ob2_sum_none) else names(braked))
+        }
         Summary(tr(R.string.ob2_sum_home), if (home.isEmpty()) tr(R.string.ob2_sum_home_none) else home.joinToString(", "))
         // Quello che hai rimandato: si può fare ancora da qui
-        val missing = !perms.listener || !perms.home || !perms.battery || (Build.VERSION.SDK_INT >= 33 && !perms.post)
+        // Nella Lite manca solo la Home: il resto è facoltativo e non si ricorda
+        val missing = if (Edition.LITE) !perms.home else !perms.listener || !perms.home || !perms.battery || (Build.VERSION.SDK_INT >= 33 && !perms.post)
         if (missing) {
             Spacer(Modifier.height(10.dp))
             androidx.compose.material3.Text(tr(R.string.ob2_sum_missing), Modifier.padding(start = 4.dp, bottom = 2.dp),
                 style = androidx.compose.ui.text.TextStyle(fontSize = 13.sp, color = c.soft))
-            if (!perms.listener) Need(false, tr(R.string.ob2_pn_title), tr(R.string.ob2_need_notif)) { ops.openListenerSettings() }
+            if (!Edition.LITE && !perms.listener) Need(false, tr(R.string.ob2_pn_title), tr(R.string.ob2_need_notif)) { ops.openListenerSettings() }
             if (!perms.home) Need(false, tr(R.string.ob_home_l), tr(R.string.ob2_need_home)) { ops.openHomeSettings() }
-            if (!perms.battery) Need(false, tr(R.string.ob_battery_l), tr(R.string.ob2_need_battery)) { ops.openBatterySettings() }
-            if (Build.VERSION.SDK_INT >= 33 && !perms.post) Need(false, tr(R.string.onb_alerts), tr(R.string.ob2_need_post)) { ops.request(Manifest.permission.POST_NOTIFICATIONS) }
+            if (!Edition.LITE && !perms.battery) Need(false, tr(R.string.ob_battery_l), tr(R.string.ob2_need_battery)) { ops.openBatterySettings() }
+            if (!Edition.LITE && Build.VERSION.SDK_INT >= 33 && !perms.post) Need(false, tr(R.string.onb_alerts), tr(R.string.ob2_need_post)) { ops.request(Manifest.permission.POST_NOTIFICATIONS) }
         }
         androidx.compose.material3.Text(tr(R.string.ob_backup), Modifier.padding(top = 14.dp, start = 4.dp).clickableNoRipple { Backup.openSettings(ctx) },
             style = androidx.compose.ui.text.TextStyle(fontSize = 13.sp, lineHeight = 19.sp, color = c.soft, textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline))

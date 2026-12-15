@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob2_pn_title">Mau beberapa balon lagi?</string>
+    <string name="ob2_pn_why">Jika kamu mengizinkan saya melihat notifikasi, di samping peredam juga muncul kode verifikasi, panggilan tak terjawab, musik, paket, dan rencana dari pesan. Ini opsional: notifikasimu tetap di tempatnya, tidak ada yang saya tahan.</string>
+    <string name="ob2_need_notif">Tanpa ini, tidak ada kode, panggilan tak terjawab, atau musik di balon</string>
+    <string name="ob_perm_notif">Opsional: kode, panggilan tak terjawab, dan musik di balon</string>
+    <string name="ob_perm_access">Opsional: ketuk dua kali untuk mengunci dan mengetik di Assist atau Signal</string>
+    <string name="s_battery_hint">Jika Android membatasinya, balon dari notifikasi bisa berhenti</string>
+    <string name="access_desc">Sordina Lite menggunakan aksesibilitas hanya untuk dua hal: mengunci layar dengan ketuk dua kali, dan mengetik kalimat untukmu di tempat aplikasi tidak menerimanya dari luar (Assist Home Assistant, Signal). Ia hanya melihat layar beberapa detik, hanya di aplikasi itu, hanya saat kamu memintanya. Tidak ada yang keluar dari ponsel.</string>
+    <string name="ob2_pn_s2">Cari Sordina Lite lalu sentuh</string>
+    <string name="ob2_ph_s2">Pilih Sordina Lite</string>
+</resources>

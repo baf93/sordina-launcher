@@ -1,5 +1,7 @@
 package app.sordina.service
 
+import app.sordina.Edition
+
 import app.sordina.data.Tally
 import app.sordina.data.TodayItem
 import app.sordina.data.HeldLine
@@ -231,6 +233,7 @@ class SordinaListener : NotificationListenerService() {
      * collaterali come conversazioni, cervello, conteggi, schede nuove).
      */
     private fun handle(sbn: StatusBarNotification, fresh: Boolean) {
+        if (Edition.LITE) { liteHandle(sbn, fresh); return }
         val app = SordinaApp.of(this)
         val store = app.store
         val key = sbn.key
@@ -413,6 +416,18 @@ class SordinaListener : NotificationListenerService() {
     }
 
     /** Una scheda in Casa per le notifiche che la meritano (OTP, chiamate, timer, biglietti, pacchi). */
+    /**
+     * Nella Lite niente aspetta: le notifiche restano nella tendina come sempre, Sordina non ne posticipa né chiude
+     * nessuna. Ne ricava solo i fumetti (codici, chiamate perse, musica, pacchi, piani) e il cervello impara.
+     */
+    private fun liteHandle(sbn: StatusBarNotification, fresh: Boolean) {
+        val app = SordinaApp.of(this)
+        val info = info(sbn, app)
+        if (info.isGroupSummary || sbn.packageName == packageName) return
+        card(sbn, info, scanPlans = fresh)
+        if (fresh && !info.ongoing && !info.system) Faults.guard("brain.notified") { app.brain.onNotified(sbn.packageName) }
+    }
+
     private fun card(sbn: StatusBarNotification, info: NotifInfo = Classifier.read(sbn), scanPlans: Boolean = true) {
         if (sbn.packageName == packageName) return
         // App nascosta: in Casa solo il codice che è passato, senza il nome dell'app né l'immagine; niente piani, niente risposte imparate

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob2_pn_title">Mais alguns balões?</string>
+    <string name="ob2_pn_why">Se me deixares ver as tuas notificações, junto da surdina aparecem também códigos de verificação, chamadas perdidas, música, encomendas e planos das mensagens. É opcional: as notificações ficam onde estão, não retenho nenhuma.</string>
+    <string name="ob2_need_notif">Sem isto, nada de códigos, chamadas perdidas ou música nos balões</string>
+    <string name="ob_perm_notif">Opcional: códigos, chamadas perdidas e música nos balões</string>
+    <string name="ob_perm_access">Opcional: toque duplo para bloquear e escrever no Assist ou no Signal</string>
+    <string name="s_battery_hint">Se o Android a limitar, os balões das notificações podem parar</string>
+    <string name="access_desc">A Sordina Lite usa a acessibilidade só para duas coisas: bloquear o ecrã com um toque duplo e escrever por ti uma frase onde as apps não a aceitam de fora (Assist do Home Assistant, Signal). Só olha para o ecrã durante alguns segundos, só nessa app, só quando lhe pedes. Nada sai do telemóvel.</string>
+    <string name="ob2_pn_s2">Encontre Sordina Lite e toque</string>
+    <string name="ob2_ph_s2">Escolha Sordina Lite</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob2_pn_title">कुछ और बबल चाहिए?</string>
+    <string name="ob2_pn_why">अगर आप मुझे सूचनाएँ देखने दें, तो म्यूट के पास सत्यापन कोड, मिस्ड कॉल, संगीत, पार्सल और संदेशों में मिले प्लान भी दिखेंगे। यह वैकल्पिक है: आपकी सूचनाएँ वहीं रहती हैं जहाँ हैं, मैं कोई नहीं रोकता।</string>
+    <string name="ob2_need_notif">इसके बिना बबल में कोड, मिस्ड कॉल या संगीत नहीं दिखेंगे</string>
+    <string name="ob_perm_notif">वैकल्पिक: बबल में कोड, मिस्ड कॉल और संगीत</string>
+    <string name="ob_perm_access">वैकल्पिक: लॉक करने के लिए डबल टैप और Assist या Signal में लिखना</string>
+    <string name="s_battery_hint">अगर Android इसे सीमित करे, तो सूचनाओं से बने बबल रुक सकते हैं</string>
+    <string name="access_desc">Sordina Lite सुलभता का उपयोग सिर्फ़ दो कामों के लिए करता है: डबल टैप से स्क्रीन लॉक करना, और जहाँ ऐप बाहर से वाक्य नहीं लेते वहाँ आपके लिए वाक्य लिखना (Home Assistant Assist, Signal)। यह स्क्रीन को सिर्फ़ कुछ सेकंड, सिर्फ़ उसी ऐप में और सिर्फ़ आपके कहने पर देखता है। फ़ोन से कुछ भी बाहर नहीं जाता।</string>
+    <string name="ob2_pn_s2">Sordina Lite ढूँढें और टैप करें</string>
+    <string name="ob2_ph_s2">Sordina Lite चुनें</string>
+</resources>

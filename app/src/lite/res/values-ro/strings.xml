@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob2_pn_title">Încă câteva baloane?</string>
+    <string name="ob2_pn_why">Dacă mă lași să văd notificările, lângă surdină apar și coduri de verificare, apeluri pierdute, muzică, colete și planuri din mesaje. Este opțional: notificările rămân unde sunt, nu rețin niciuna.</string>
+    <string name="ob2_need_notif">Fără asta, nu apar coduri, apeluri pierdute sau muzică în baloane</string>
+    <string name="ob_perm_notif">Opțional: coduri, apeluri pierdute și muzică în baloane</string>
+    <string name="ob_perm_access">Opțional: atingere dublă pentru blocare și scriere în Assist sau Signal</string>
+    <string name="s_battery_hint">Dacă Android o limitează, baloanele din notificări se pot opri</string>
+    <string name="access_desc">Sordina Lite folosește accesibilitatea doar pentru două lucruri: să blocheze ecranul cu o atingere dublă și să scrie pentru tine o frază acolo unde aplicațiile nu o acceptă din afară (Assist din Home Assistant, Signal). Se uită la ecran doar câteva secunde, doar în acea aplicație, doar când îi ceri. Nimic nu iese din telefon.</string>
+    <string name="ob2_pn_s2">Găsește Sordina Lite și atinge</string>
+    <string name="ob2_ph_s2">Alege Sordina Lite</string>
+</resources>

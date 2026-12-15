@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob2_pn_title">Quelques bulles de plus ?</string>
+    <string name="ob2_pn_why">Si tu me laisses voir tes notifications, à côté de la sourdine apparaissent aussi les codes de vérification, les appels manqués, la musique, les colis et les projets trouvés dans les messages. C\'est facultatif : tes notifications restent où elles sont, je n\'en retiens aucune.</string>
+    <string name="ob2_need_notif">Sans cela, pas de codes, d\'appels manqués ni de musique dans les bulles</string>
+    <string name="ob_perm_notif">Facultatif : codes, appels manqués et musique dans les bulles</string>
+    <string name="ob_perm_access">Facultative : double appui pour verrouiller et saisie dans Assist ou Signal</string>
+    <string name="s_battery_hint">Si Android la limite, les bulles issues des notifications peuvent s\'arrêter</string>
+    <string name="access_desc">Sordina Lite utilise l\'accessibilité pour deux choses seulement : verrouiller l\'écran d\'un double appui et saisir une phrase à ta place là où les applis ne l\'acceptent pas de l\'extérieur (Assist de Home Assistant, Signal). Elle ne regarde l\'écran que quelques secondes, seulement dans cette appli, seulement quand tu le demandes. Rien ne quitte le téléphone.</string>
+    <string name="ob2_pn_s2">Trouve Sordina Lite et appuie dessus</string>
+    <string name="ob2_ph_s2">Choisis Sordina Lite</string>
+</resources>

@@ -338,7 +338,7 @@ internal fun MainActivity.Root() {
                         onAction = ::cardAction,
                         onCard = ::cardTap,
                         onAgenda = ::onAgenda,
-                        onSheet = { if (it) screen = Screen.SORDINA },
+                        onSheet = { if (it && !Edition.LITE) screen = Screen.SORDINA },
                         onOpenHeld = { h -> SordinaListener.open(this@Root, h.key) },
                         onReadAll = { SordinaListener.readAll(this@Root) },
                         onReadGroup = { k -> SordinaListener.readGroup(this@Root, k) },

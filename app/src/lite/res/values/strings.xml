@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sordina Lite: i testi che cambiano rispetto a Sordina. Gli stessi nomi di main: qui vincono quelli della Lite -->
+<resources>
+    <string name="app_name" translatable="false">Sordina Lite</string>
+    <string name="ob2_pn_title">A few more bubbles?</string>
+    <string name="ob2_pn_why">If you let me see your notifications, verification codes, missed calls, music, parcels and plans in messages show up next to the mute too. It\'s optional: your notifications stay where they are, I don\'t hold any back.</string>
+    <string name="ob2_need_notif">Without it, no codes, missed calls or music in the bubbles</string>
+    <string name="ob_perm_notif">Optional: codes, missed calls and music in the bubbles</string>
+    <string name="ob_perm_access">Optional: double-tap to lock and typing in Assist or Signal</string>
+    <string name="s_battery_hint">If Android limits it, the bubbles from notifications may stop</string>
+    <string name="access_desc">Sordina Lite uses accessibility for two things only: locking the screen with a double tap, and typing a phrase for you where apps don\'t accept it from outside (Home Assistant Assist, Signal). It looks at the screen only for a few seconds, only in that app, only when you ask. Nothing leaves the phone.</string>
+    <string name="ob2_pn_s2">Find Sordina Lite and tap it</string>
+    <string name="ob2_ph_s2">Choose Sordina Lite</string>
+</resources>

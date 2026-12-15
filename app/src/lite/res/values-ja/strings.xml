@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob2_pn_title">吹き出しをもう少し増やしますか？</string>
+    <string name="ob2_pn_why">通知を見せてもらえれば、ミュートの横に確認コード、不在着信、音楽、荷物、メッセージ内の予定も表示されます。任意です。通知はそのまま残り、何も保留しません。</string>
+    <string name="ob2_need_notif">なしだと、吹き出しにコード、不在着信、音楽は出ません</string>
+    <string name="ob_perm_notif">任意：吹き出しにコード、不在着信、音楽</string>
+    <string name="ob_perm_access">任意：ダブルタップでロック、Assist や Signal への入力</string>
+    <string name="s_battery_hint">Android に制限されると、通知からの吹き出しが止まることがあります</string>
+    <string name="access_desc">Sordina Lite がユーザー補助を使うのは 2 つだけです。ダブルタップで画面をロックすること、そして外部からの入力を受け付けないアプリ（Home Assistant の Assist、Signal）に代わりに文を入力することです。画面を見るのは数秒間、そのアプリの中だけ、頼まれたときだけです。何も端末の外に出ません。</string>
+    <string name="ob2_pn_s2">Sordina Lite を探してタップ</string>
+    <string name="ob2_ph_s2">Sordina Lite を選ぶ</string>
+</resources>

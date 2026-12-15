@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob2_pn_title">Muutama kupla lisää?</string>
+    <string name="ob2_pn_why">Jos annat minun nähdä ilmoituksesi, sordiinon viereen tulevat myös vahvistuskoodit, vastaamattomat puhelut, musiikki, paketit ja viesteistä löytyvät suunnitelmat. Se on vapaaehtoista: ilmoitukset pysyvät paikallaan, en pidätä yhtään.</string>
+    <string name="ob2_need_notif">Ilman tätä kuplissa ei näy koodeja, vastaamattomia puheluita eikä musiikkia</string>
+    <string name="ob_perm_notif">Valinnainen: koodit, vastaamattomat puhelut ja musiikki kuplissa</string>
+    <string name="ob_perm_access">Valinnainen: lukitus kaksoisnapautuksella ja kirjoitus Assistiin tai Signaliin</string>
+    <string name="s_battery_hint">Jos Android rajoittaa sitä, ilmoitusten kuplat voivat pysähtyä</string>
+    <string name="access_desc">Sordina Lite käyttää esteettömyyttä vain kahteen asiaan: näytön lukitsemiseen kaksoisnapautuksella ja lauseen kirjoittamiseen puolestasi sovelluksiin, jotka eivät ota sitä vastaan ulkopuolelta (Home Assistantin Assist, Signal). Se katsoo näyttöä vain muutaman sekunnin, vain siinä sovelluksessa, vain kun pyydät. Mikään ei lähde puhelimesta.</string>
+    <string name="ob2_pn_s2">Etsi Sordina Lite ja napauta sitä</string>
+    <string name="ob2_ph_s2">Valitse Sordina Lite</string>
+</resources>

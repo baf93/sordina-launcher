@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob2_pn_title">Qualche fumetto in più?</string>
+    <string name="ob2_pn_why">Se mi fai vedere le notifiche, accanto alla sordina compaiono anche codici di verifica, chiamate perse, musica, pacchi e piani nei messaggi. È facoltativo: le notifiche restano dove sono, non ne tengo da parte nessuna.</string>
+    <string name="ob2_need_notif">Senza, niente codici, chiamate perse e musica nei fumetti</string>
+    <string name="ob_perm_notif">Facoltativo: codici, chiamate perse e musica nei fumetti</string>
+    <string name="ob_perm_access">Facoltativa: doppio tocco per spegnere e frasi in Assist o Signal</string>
+    <string name="s_battery_hint">Se Android la limita, i fumetti dalle notifiche possono fermarsi</string>
+    <string name="access_desc">Sordina Lite usa l\'accessibilità solo per due cose: spegnere lo schermo con un doppio tocco e scrivere al posto tuo una frase dove le app non la accettano da fuori (Assist di Home Assistant, Signal). Lo schermo lo guarda solo per pochi secondi, solo in quell\'app, solo quando glielo chiedi. Niente esce dal telefono.</string>
+    <string name="ob2_pn_s2">Cerca Sordina Lite e toccala</string>
+    <string name="ob2_ph_s2">Scegli Sordina Lite</string>
+</resources>

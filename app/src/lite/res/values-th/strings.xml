@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ob2_pn_title">เพิ่มบับเบิลอีกสักหน่อยไหม</string>
+    <string name="ob2_pn_why">ถ้าคุณให้ฉันเห็นการแจ้งเตือน ข้างที่เก็บเสียงจะมีรหัสยืนยัน สายที่ไม่ได้รับ เพลง พัสดุ และนัดหมายจากข้อความด้วย เป็นตัวเลือกเสริม: การแจ้งเตือนยังอยู่ที่เดิม ฉันไม่กักไว้เลย</string>
+    <string name="ob2_need_notif">ถ้าไม่เปิด บับเบิลจะไม่มีรหัส สายที่ไม่ได้รับ หรือเพลง</string>
+    <string name="ob_perm_notif">ไม่บังคับ: รหัส สายที่ไม่ได้รับ และเพลงในบับเบิล</string>
+    <string name="ob_perm_access">ไม่บังคับ: แตะสองครั้งเพื่อล็อก และพิมพ์ใน Assist หรือ Signal</string>
+    <string name="s_battery_hint">ถ้า Android จำกัดไว้ บับเบิลจากการแจ้งเตือนอาจหยุดทำงาน</string>
+    <string name="access_desc">Sordina Lite ใช้การช่วยเหลือพิเศษเพียงสองอย่าง: ล็อกหน้าจอด้วยการแตะสองครั้ง และพิมพ์ประโยคแทนคุณในที่ที่แอปไม่รับจากภายนอก (Assist ของ Home Assistant, Signal) มันจะดูหน้าจอเพียงไม่กี่วินาที เฉพาะในแอปนั้น และเฉพาะเมื่อคุณขอเท่านั้น ไม่มีอะไรออกจากโทรศัพท์</string>
+    <string name="ob2_pn_s2">หา Sordina Lite แล้วแตะ</string>
+    <string name="ob2_ph_s2">เลือก Sordina Lite</string>
+</resources>

@@ -1,7 +1,7 @@
 #!/bin/zsh
 # Build firmata per Play: chiede la password, ricava la chiave in una cartella temporanea,
 # compila l'AAB (e un APK per provarlo), poi cancella la chiave. Su disco non resta niente.
-#   signing/release.sh          → app/build/outputs/bundle/release/app-release.aab (+ apk)
+#   signing/release.sh          → app/build/outputs/bundle/{full,lite}Release/*.aab (+ apk): Sordina e Sordina Lite
 set -euo pipefail
 cd "${0:A:h}/.."
 export JAVA_HOME="${JAVA_HOME:-/Applications/Android Studio.app/Contents/jbr/Contents/Home}"
@@ -30,4 +30,4 @@ fi
 echo "Chiave: $fp"
 
 SORDINA_KEYSTORE="$tmp/upload.p12" SORDINA_STORE_PASSWORD="$store" ./gradlew -q bundleRelease assembleRelease
-ls -1 app/build/outputs/bundle/release/*.aab app/build/outputs/apk/release/*.apk
+ls -1 app/build/outputs/bundle/*Release/*.aab app/build/outputs/apk/*/release/*.apk

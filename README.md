@@ -151,6 +151,22 @@ Phones stay in portrait. On tablets Sordina rotates with the screen and keeps a 
 
 ---
 
+## 🪶 Sordina Lite
+
+Want just a calm, simple launcher? **Sordina Lite** is the same app, same look, same mascot (in copper instead of brass), without the parts that change how your phone behaves:
+
+- **no Sordina page**: notifications are never held back, they stay in Android's shade as usual
+- **no brake** on apps or websites, **no achievements**, no timed silence
+- **every permission is optional**: grant one and its features appear, skip it and they simply aren't there
+
+Everything else is here: the calm Home, the bar to type or say what you need, the calendar, the car and night modes, Android Auto, Home Assistant, the evening recap, hidden apps. With notification access (optional) the bubble also shows verification codes, missed calls, music, parcels and plans found in messages.
+
+Sordina Lite is the `lite` flavor of this repository (`app.sordina.lite`).
+
+> 🇮🇹 *Sordina Lite* è Sordina senza la pagina delle notifiche in attesa, il freno e le imprese: stessa Casa, stessa grafica, e ogni permesso è facoltativo.
+
+---
+
 ## 🔒 Everything stays on your phone
 
 Sordina has no servers, no account and no analytics. Notifications, contacts, calendar, app usage and everything it learns are processed and stored on the phone. The only things that leave it:
@@ -166,7 +182,7 @@ Full policy (IT/EN): [baf93.github.io/sordina-launcher/store/privacy](https://ba
 
 ## 🔑 Permissions
 
-All optional except notification access, which is the point of the app.
+All optional except notification access, which is the point of the app. In Sordina Lite every permission is optional, notification access included, and the accessibility service is used only for double-tap to lock and typing in Home Assistant Assist or Signal.
 
 - **Notification access**: Decide what gets through and what waits; codes, meetings and pictures in the bubble
 - **Usage access**: Ordering apps in search and the evening recap
@@ -187,11 +203,11 @@ Android SDK 36 and JDK 17–21 (Android Studio's bundled one works):
 
 ```bash
 export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
-./gradlew assembleDebug testDebugUnitTest
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+./gradlew assembleFullDebug testFullDebugUnitTest
+adb install -r app/build/outputs/apk/full/debug/app-full-debug.apk
 ```
 
-The debug build installs as `app.sordina.debug`, next to the release one (`app.sordina`).
+The debug build installs as `app.sordina.debug`, next to the release one (`app.sordina`). Sordina Lite is the `lite` flavor (`assembleLiteDebug`, `app.sordina.lite`): same code, without the Sordina page, the brake and achievements, and every permission optional.
 
 ## 🗂️ Repository
 
