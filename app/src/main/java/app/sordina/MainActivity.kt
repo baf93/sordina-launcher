@@ -82,6 +82,7 @@ import app.sordina.service.SamsungSleep
 import app.sordina.data.Actions
 import app.sordina.data.AppEntry
 import app.sordina.data.Candidate
+import app.sordina.ui.Confirm
 import app.sordina.data.Kind
 import app.sordina.data.CardLook
 import app.sordina.data.Card
@@ -182,6 +183,8 @@ class MainActivity : ComponentActivity(), Ops {
     internal var perms by mutableStateOf(PermState())
     internal var query by mutableStateOf("")
     internal var notice by mutableStateOf<Notice?>(null)
+    /** Una chiamata che aspetta il tuo "Chiama" nel foglio di conferma */
+    internal var callAsk by mutableStateOf<Pair<Candidate, Int>?>(null)
     internal var voice by mutableStateOf(VoiceState(Build.VERSION.SDK_INT >= 31, false, ""))
     internal var brakeTarget by mutableStateOf<AppEntry?>(null)
     /** Il browser dove si è aperto il sito dell'app frenata: passato il freno si torna lì */
@@ -286,6 +289,14 @@ class MainActivity : ComponentActivity(), Ops {
                         Bubble(bubble) { bubble = null }
                         HomeReplyTimer(reply) { reply = null }
                         AccessConsent()
+                        // Prima di chiamare: il foglio di Sordina, con il nome e il numero, Chiama grande e Annulla sotto
+                        callAsk?.let { (c, i) ->
+                            val who = (c.act as? Act.Call)?.contact
+                            if (who != null) Confirm(
+                                tr(R.string.call_confirm, who.name), who.number, tr(R.string.call),
+                                onConfirm = { run(c, i, confirmed = true) }, onDismiss = { callAsk = null },
+                            )
+                        }
                         SamsungSleepSheet { checkHealth() }
                     }
                 }
@@ -553,15 +564,7 @@ class MainActivity : ComponentActivity(), Ops {
 
     internal fun run(c: Candidate, index: Int, confirmed: Boolean = false) {
         // Una chiamata parte solo dopo un "Chiama" esplicito: un tocco o un Invio per sbaglio non chiama nessuno
-        (c.act as? Act.Call)?.takeIf { !confirmed }?.let { a ->
-            android.app.AlertDialog.Builder(this)
-                .setTitle(tr(R.string.call_confirm, a.contact.name))
-                .setMessage(a.contact.number)
-                .setPositiveButton(tr(R.string.call)) { _, _ -> run(c, index, confirmed = true) }
-                .setNegativeButton(tr(R.string.cancel), null)
-                .show()
-            return
-        }
+        if (c.act is Act.Call && !confirmed) { callAsk = c to index; return }
         // Un allarme salvato: impronta, poi il codice va a Home Assistant. Non si impara né si propone
         (c.act as? Act.AlarmOff)?.let { a -> alarmOff(a.entity); return }
         (c.act as? Act.AlarmOn)?.let { a -> alarmOn(a.entity, a.mode); return }
