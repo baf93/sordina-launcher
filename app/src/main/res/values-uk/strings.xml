@@ -304,6 +304,7 @@
     <string name="ha_connected">Під\'єднано</string>
     <string name="work_profile">Робота</string>
     <string name="call_x">Подзвонити: %1$s</string>
+    <string name="call_confirm">Подзвонити: %1$s?</string>
     <string name="write_to_x">Написати: %1$s</string>
     <string name="on_x">через %1$s</string>
     <string name="search_web_x">Шукати «%1$s» в інтернеті</string>

@@ -51,12 +51,12 @@ object CarVoice {
      */
     fun listen(cc: CarContext, onPartial: (String) -> Unit, onHeard: (List<String>) -> Unit, onError: (String) -> Unit) {
         cancel(cc)
-        if (Build.VERSION.SDK_INT < 31 || !SpeechRecognizer.isOnDeviceRecognitionAvailable(cc)) { onError(tr(R.string.voice_offline)); return }
+        val r = app.sordina.data.Speech.create(cc) ?: run { onError(tr(R.string.voice_offline)); return }
         val am = cc.getSystemService(AudioManager::class.java)
         val f = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_EXCLUSIVE).setAudioAttributes(speech).build()
         runCatching { am.requestAudioFocus(f) }
         focus = f
-        val r = SpeechRecognizer.createOnDeviceSpeechRecognizer(cc).also { recognizer = it }
+        recognizer = r
         var done = false
         fun finish(block: () -> Unit) { if (done) return; done = true; stopAudio(cc); main.post(block) }
         r.setRecognitionListener(object : RecognitionListener {
@@ -75,6 +75,12 @@ object CarVoice {
                 finish { onHeard(heard) }
             }
             override fun onError(error: Int) {
+                // Il riconoscitore sul telefono non si collega: si riascolta subito con l'altro
+                if (!done && app.sordina.data.Speech.fallBack(cc, r, error)) {
+                    done = true
+                    main.post { cancel(cc); listen(cc, onPartial, onHeard, onError) }
+                    return
+                }
                 finish {
                     when (error) {
                         SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> onHeard(emptyList())
@@ -89,6 +95,7 @@ object CarVoice {
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE, locale(cc).toLanguageTag())
+            .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
             .putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1_500L)
             .putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 1_200L)
         // Il microfono dell'auto: la voce arriva da Android Auto e passa al riconoscitore in un tubo

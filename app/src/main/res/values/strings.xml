@@ -380,6 +380,7 @@
     <string name="ha_connected">Connected</string>
     <string name="work_profile">Work</string>
     <string name="call_x">Call %1$s</string>
+    <string name="call_confirm">Call %1$s?</string>
     <string name="write_to_x">Message %1$s</string>
     <string name="on_x">on %1$s</string>
     <string name="search_web_x">Search the web for “%1$s”</string>

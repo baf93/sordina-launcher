@@ -304,6 +304,7 @@
     <string name="ha_connected">已連線</string>
     <string name="work_profile">工作</string>
     <string name="call_x">打給 %1$s</string>
+    <string name="call_confirm">打給 %1$s？</string>
     <string name="write_to_x">傳訊息給 %1$s</string>
     <string name="on_x">透過 %1$s</string>
     <string name="search_web_x">在網頁上搜尋「%1$s」</string>

@@ -304,6 +304,7 @@
     <string name="ha_connected">Đã kết nối</string>
     <string name="work_profile">Công việc</string>
     <string name="call_x">Gọi %1$s</string>
+    <string name="call_confirm">Gọi %1$s?</string>
     <string name="write_to_x">Nhắn %1$s</string>
     <string name="on_x">qua %1$s</string>
     <string name="search_web_x">Tìm “%1$s” trên web</string>

@@ -304,6 +304,7 @@
     <string name="ha_connected">Gekoppeld</string>
     <string name="work_profile">Werk</string>
     <string name="call_x">%1$s bellen</string>
+    <string name="call_confirm">%1$s bellen?</string>
     <string name="write_to_x">%1$s een bericht sturen</string>
     <string name="on_x">via %1$s</string>
     <string name="search_web_x">‘%1$s’ zoeken op het web</string>

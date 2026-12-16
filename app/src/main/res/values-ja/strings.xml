@@ -304,6 +304,7 @@
     <string name="ha_connected">接続済み</string>
     <string name="work_profile">仕事</string>
     <string name="call_x">%1$s に電話</string>
+    <string name="call_confirm">%1$s に電話しますか？</string>
     <string name="write_to_x">%1$s にメッセージ</string>
     <string name="on_x">%1$s で</string>
     <string name="search_web_x">「%1$s」をウェブで検索</string>

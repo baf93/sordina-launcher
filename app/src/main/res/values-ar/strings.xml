@@ -304,6 +304,7 @@
     <string name="ha_connected">مرتبط</string>
     <string name="work_profile">العمل</string>
     <string name="call_x">اتصال بـ %1$s</string>
+    <string name="call_confirm">الاتصال بـ %1$s؟</string>
     <string name="write_to_x">مراسلة %1$s</string>
     <string name="on_x">عبر %1$s</string>
     <string name="search_web_x">ابحث عن «%1$s» على الويب</string>

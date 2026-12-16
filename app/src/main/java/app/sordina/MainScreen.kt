@@ -364,7 +364,9 @@ internal fun MainActivity.Root() {
                     keyboardOnOpen = remember(prefsVersion) { prefs.keyboardOnOpen && !backFromApps }.also { androidx.compose.runtime.SideEffect { backFromApps = false } },
                     voice = voice,
                     notice = notice,
-                    onRun = ::run,
+                    onRun = { c, i -> run(c, i) },
+                    // Il pulsante "Chiama" del blocco pronto è già la conferma: niente seconda domanda
+                    onRunConfirmed = { c, i -> run(c, i, confirmed = true) },
                     // Una proposta presa: Sordina aveva visto giusto
                     onLaunch = { a -> if (query.isBlank()) app.brain.hit("app:${a.packageName}"); launch(a) },
                     onAllApps = { screen = Screen.ALL_APPS },

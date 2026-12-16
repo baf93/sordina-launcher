@@ -304,6 +304,7 @@
     <string name="ha_connected">Terhubung</string>
     <string name="work_profile">Kerja</string>
     <string name="call_x">Telepon %1$s</string>
+    <string name="call_confirm">Telepon %1$s?</string>
     <string name="write_to_x">Kirim pesan ke %1$s</string>
     <string name="on_x">lewat %1$s</string>
     <string name="search_web_x">Cari “%1$s” di web</string>

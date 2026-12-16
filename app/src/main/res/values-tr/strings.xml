@@ -304,6 +304,7 @@
     <string name="ha_connected">Bağlı</string>
     <string name="work_profile">İş</string>
     <string name="call_x">%1$s ara</string>
+    <string name="call_confirm">%1$s aransın mı?</string>
     <string name="write_to_x">%1$s kişisine yaz</string>
     <string name="on_x">%1$s ile</string>
     <string name="search_web_x">“%1$s” için web\'de ara</string>

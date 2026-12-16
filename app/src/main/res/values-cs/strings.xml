@@ -304,6 +304,7 @@
     <string name="ha_connected">Připojeno</string>
     <string name="work_profile">Práce</string>
     <string name="call_x">Zavolat: %1$s</string>
+    <string name="call_confirm">Zavolat: %1$s?</string>
     <string name="write_to_x">Napsat: %1$s</string>
     <string name="on_x">přes %1$s</string>
     <string name="search_web_x">Hledat „%1$s“ na webu</string>

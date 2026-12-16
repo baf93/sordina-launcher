@@ -304,6 +304,7 @@
     <string name="ha_connected">Yhdistetty</string>
     <string name="work_profile">Työ</string>
     <string name="call_x">Soita: %1$s</string>
+    <string name="call_confirm">Soitetaanko: %1$s?</string>
     <string name="write_to_x">Kirjoita: %1$s</string>
     <string name="on_x">sovelluksessa %1$s</string>
     <string name="search_web_x">Hae ”%1$s” verkosta</string>

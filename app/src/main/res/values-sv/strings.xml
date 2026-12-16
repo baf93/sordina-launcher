@@ -304,6 +304,7 @@
     <string name="ha_connected">Ansluten</string>
     <string name="work_profile">Jobb</string>
     <string name="call_x">Ring %1$s</string>
+    <string name="call_confirm">Ringa %1$s?</string>
     <string name="write_to_x">Skriv till %1$s</string>
     <string name="on_x">via %1$s</string>
     <string name="search_web_x">Sök ”%1$s” på webben</string>

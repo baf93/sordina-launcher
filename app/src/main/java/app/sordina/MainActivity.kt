@@ -551,7 +551,17 @@ class MainActivity : ComponentActivity(), Ops {
 
     internal fun understand(q: String, learn: Boolean = true): Understanding = app.intents.understand(q, apps.filter { it.key !in hidden }, proposals.usage, learn)
 
-    internal fun run(c: Candidate, index: Int) {
+    internal fun run(c: Candidate, index: Int, confirmed: Boolean = false) {
+        // Una chiamata parte solo dopo un "Chiama" esplicito: un tocco o un Invio per sbaglio non chiama nessuno
+        (c.act as? Act.Call)?.takeIf { !confirmed }?.let { a ->
+            android.app.AlertDialog.Builder(this)
+                .setTitle(tr(R.string.call_confirm, a.contact.name))
+                .setMessage(a.contact.number)
+                .setPositiveButton(tr(R.string.call)) { _, _ -> run(c, index, confirmed = true) }
+                .setNegativeButton(tr(R.string.cancel), null)
+                .show()
+            return
+        }
         // Un allarme salvato: impronta, poi il codice va a Home Assistant. Non si impara né si propone
         (c.act as? Act.AlarmOff)?.let { a -> alarmOff(a.entity); return }
         (c.act as? Act.AlarmOn)?.let { a -> alarmOn(a.entity, a.mode); return }

@@ -379,6 +379,7 @@
     <string name="ha_connected">Collegato</string>
     <string name="work_profile">Lavoro</string>
     <string name="call_x">Chiama %1$s</string>
+    <string name="call_confirm">Chiamare %1$s?</string>
     <string name="write_to_x">Scrivi a %1$s</string>
     <string name="on_x">su %1$s</string>
     <string name="search_web_x">Cerca «%1$s» sul web</string>

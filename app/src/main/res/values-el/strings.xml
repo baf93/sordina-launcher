@@ -304,6 +304,7 @@
     <string name="ha_connected">Συνδέθηκε</string>
     <string name="work_profile">Εργασία</string>
     <string name="call_x">Κλήση: %1$s</string>
+    <string name="call_confirm">Κλήση: %1$s;</string>
     <string name="write_to_x">Μήνυμα: %1$s</string>
     <string name="on_x">μέσω %1$s</string>
     <string name="search_web_x">Αναζήτηση «%1$s» στο διαδίκτυο</string>

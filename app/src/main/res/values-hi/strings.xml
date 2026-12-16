@@ -304,6 +304,7 @@
     <string name="ha_connected">जुड़ा है</string>
     <string name="work_profile">काम</string>
     <string name="call_x">%1$s को कॉल करें</string>
+    <string name="call_confirm">%1$s को कॉल करें?</string>
     <string name="write_to_x">%1$s को लिखें</string>
     <string name="on_x">%1$s पर</string>
     <string name="search_web_x">वेब पर “%1$s” खोजें</string>

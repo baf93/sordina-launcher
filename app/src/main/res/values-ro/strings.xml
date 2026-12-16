@@ -304,6 +304,7 @@
     <string name="ha_connected">Conectat</string>
     <string name="work_profile">Serviciu</string>
     <string name="call_x">Sună pe %1$s</string>
+    <string name="call_confirm">Suni pe %1$s?</string>
     <string name="write_to_x">Scrie-i lui %1$s</string>
     <string name="on_x">pe %1$s</string>
     <string name="search_web_x">Caută „%1$s” pe web</string>

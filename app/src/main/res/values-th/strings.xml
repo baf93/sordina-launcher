@@ -304,6 +304,7 @@
     <string name="ha_connected">เชื่อมต่อแล้ว</string>
     <string name="work_profile">งาน</string>
     <string name="call_x">โทรหา %1$s</string>
+    <string name="call_confirm">โทรหา %1$s ไหม</string>
     <string name="write_to_x">ส่งข้อความถึง %1$s</string>
     <string name="on_x">ผ่าน %1$s</string>
     <string name="search_web_x">ค้นหา “%1$s” บนเว็บ</string>

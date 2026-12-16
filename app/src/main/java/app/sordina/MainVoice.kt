@@ -42,6 +42,7 @@ import android.provider.Settings
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
+import app.sordina.data.Speech
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -144,11 +145,10 @@ internal fun MainActivity.voiceDown(handsFree: Boolean = false) {
     if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
         request(Manifest.permission.RECORD_AUDIO); return
     }
-    if (!SpeechRecognizer.isOnDeviceRecognitionAvailable(this)) {
+    val r = recognizer ?: Speech.create(this)?.also { recognizer = it } ?: run {
         notice = Notice(tr(R.string.voice_offline))
         return
     }
-    val r = recognizer ?: SpeechRecognizer.createOnDeviceSpeechRecognizer(this).also { recognizer = it }
     r.setRecognitionListener(object : RecognitionListener {
         override fun onReadyForSpeech(params: Bundle?) {}
         override fun onBeginningOfSpeech() { speechHeard = true; voiceHandler.removeCallbacks(noSpeech) }
@@ -188,6 +188,14 @@ internal fun MainActivity.voiceDown(handsFree: Boolean = false) {
         }
         override fun onError(error: Int) {
             voiceHandler.removeCallbacks(noSpeech)
+            // Il riconoscitore sul telefono non si collega: si passa all'altro e si riascolta subito, senza dirti niente
+            if (Speech.fallBack(this@voiceDown, r, error)) {
+                runCatching { r.destroy() }
+                if (recognizer === r) recognizer = null
+                voice = voice.copy(listening = false, partial = "", level = 0f)
+                voiceDown(handsFree)
+                return
+            }
             voice = voice.copy(listening = false, partial = "", level = 0f)
             val n = when (error) {
                 // Manca la lingua sul telefono: da Android 13 la si fa scaricare subito, prima bisogna andarla a prendere
@@ -205,6 +213,8 @@ internal fun MainActivity.voiceDown(handsFree: Boolean = false) {
         .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
         .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
         .putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault().toLanguageTag())
+        // Anche col riconoscitore di ripiego la voce resta sul telefono, se lui può
+        .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
         // Si ascolta finché tieni premuto: le pause non chiudono l'ascolto
         // A mani libere invece si chiude dopo un attimo di silenzio
         .putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, if (handsFree) 1_500L else 60_000L)

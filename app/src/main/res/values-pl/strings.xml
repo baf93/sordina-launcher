@@ -304,6 +304,7 @@
     <string name="ha_connected">Połączono</string>
     <string name="work_profile">Praca</string>
     <string name="call_x">Zadzwoń: %1$s</string>
+    <string name="call_confirm">Zadzwonić: %1$s?</string>
     <string name="write_to_x">Napisz: %1$s</string>
     <string name="on_x">przez %1$s</string>
     <string name="search_web_x">Szukaj „%1$s” w sieci</string>

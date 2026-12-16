@@ -142,6 +142,7 @@ fun IntentScreen(
     voice: VoiceState,
     notice: Notice?,
     onRun: (Candidate, Int) -> Unit,
+    onRunConfirmed: (Candidate, Int) -> Unit = onRun,
     onLaunch: (AppEntry) -> Unit,
     onAllApps: () -> Unit,
     onHome: () -> Unit = {},
@@ -225,30 +226,39 @@ fun IntentScreen(
                     contentAlignment = Alignment.Center,
                 ) { Icon(Icons.Rounded.Apps, tr(R.string.all_apps), Modifier.size(22.dp), tint = S.c.ink) }
             }
+            if (query.isNotBlank()) {
+                // I risultati salgono dalla barra: il principale appena sopra, sotto il pollice; gli altri sopra di lui,
+                // i più probabili più vicini. La lista parte dal fondo e scorrendo in su si vede il resto
+                Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
+                    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState(), reverseScrolling = true).padding(horizontal = 16.dp)) {
+                        val ready = result.candidates.firstOrNull()?.takeIf { result.confident && it.toOthers }
+                        val first = result.candidates.firstOrNull()
+                        // Il resto, diviso per tipo come le categorie della pagina Sordina: titolo grande, quanti sono, un blocco
+                        val rest = result.candidates.withIndex().filter { it.index > 0 }
+                        KIND_ORDER.reversed().forEach { kind ->
+                            val group = rest.filter { it.value.kind == kind }.reversed()
+                            if (group.isNotEmpty()) {
+                                Section(kindTitle(kind), if (group.size > 1) "${group.size}" else null)
+                                Column(Modifier.fillMaxWidth().clip(BLOCK).background(surface())) {
+                                    group.forEachIndexed { j, (i, cand) ->
+                                        if (j > 0) Box(Modifier.fillMaxWidth().padding(start = 66.dp).height(1.dp).background(c.line))
+                                        CandidateLine(cand, query, icon(cand)) { onRun(cand, i) }
+                                    }
+                                }
+                            }
+                        }
+                        if (rest.isNotEmpty()) Spacer(Modifier.height(16.dp))
+                        if (ready != null) ReadyBlock(ready, icon(ready)) { onRunConfirmed(ready, 0) }
+                        else if (first != null) EnterBlock(first, query, icon(first)) { onRun(first, 0) }
+                        Spacer(Modifier.height(8.dp))
+                    }
+                }
+            } else {
             Column(
                 Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
             ) {
                 Spacer(Modifier.height(8.dp))
-                if (query.isNotBlank()) {
-                    val ready = result.candidates.firstOrNull()?.takeIf { result.confident && it.toOthers }
-                    val first = result.candidates.firstOrNull()
-                    if (ready != null) ReadyBlock(ready, icon(ready)) { onRun(ready, 0) }
-                    else if (first != null) EnterBlock(first, query, icon(first)) { onRun(first, 0) }
-                    // Il resto, diviso per tipo come le categorie della pagina Sordina: titolo grande, quanti sono, un blocco
-                    val rest = result.candidates.withIndex().filter { it.index > 0 }
-                    KIND_ORDER.forEach { kind ->
-                        val group = rest.filter { it.value.kind == kind }
-                        if (group.isNotEmpty()) {
-                            Section(kindTitle(kind), if (group.size > 1) "${group.size}" else null)
-                            Column(Modifier.fillMaxWidth().clip(BLOCK).background(surface())) {
-                                group.forEachIndexed { j, (i, cand) ->
-                                    if (j > 0) Box(Modifier.fillMaxWidth().padding(start = 66.dp).height(1.dp).background(c.line))
-                                    CandidateLine(cand, query, icon(cand)) { onRun(cand, i) }
-                                }
-                            }
-                        }
-                    }
-                } else {
+                run {
                     if (needsUsagePermission) {
                         Section(tr(R.string.learn_habits))
                         Row(
@@ -279,6 +289,7 @@ fun IntentScreen(
                     }
                 }
                 Spacer(Modifier.height(16.dp))
+            }
             }
         }
         // Un avviso vale per poco: uno vecchio (arrivato prima di aprire la ricerca) non compare, uno nuovo sparisce da solo
