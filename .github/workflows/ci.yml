@@ -19,9 +19,10 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
+      # Due versioni (full e Lite): i compiti "Debug" senza versione sono ambigui e fanno fallire la CI
       - name: Unit tests
-        run: ./gradlew :app:testDebugUnitTest --stacktrace
+        run: ./gradlew :app:testFullDebugUnitTest :app:testLiteDebugUnitTest --stacktrace
       - name: Lint
-        run: ./gradlew :app:lintDebug
+        run: ./gradlew :app:lintFullDebug :app:lintLiteDebug
       - name: Debug build
         run: ./gradlew :app:assembleDebug

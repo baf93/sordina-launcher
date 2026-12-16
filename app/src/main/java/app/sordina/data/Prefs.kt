@@ -344,7 +344,8 @@ class Prefs(context: Context) {
     /** Non disturbare l'ha acceso Sordina (e quindi lo spegne lei, alla fine) */
     /** In auto: Non disturbare con Android Auto (acceso e spento da Sordina) */
     var carQuiet: Boolean
-        get() = sp.getBoolean("carQuiet", true)
+        // Nella Lite Sordina non tocca Non disturbare, nemmeno in auto
+        get() = !Edition.LITE && sp.getBoolean("carQuiet", true)
         set(v) = put { putBoolean("carQuiet", v) }
     /** Il silenzio acceso da Sordina è quello dell'auto */
     var quietCar: Boolean
@@ -720,7 +721,8 @@ class Prefs(context: Context) {
         const val CAR_TAB_HOME = "home"
         const val CAR_TAB_SORDINA = "sordina"
         const val CAR_TAB_AGENDA = "agenda"
-        val CAR_TABS = listOf(CAR_TAB_HOME, CAR_TAB_AGENDA, CAR_TAB_SORDINA)
+        /** Nella Lite niente "In sordina": le notifiche non si tengono da parte */
+        val CAR_TABS = if (Edition.LITE) listOf(CAR_TAB_HOME, CAR_TAB_AGENDA) else listOf(CAR_TAB_HOME, CAR_TAB_AGENDA, CAR_TAB_SORDINA)
         /** "Lascia passare tutto", in [passUntil]: dall'auto, "fai passare tutti per un'ora" */
         const val PASS_ALL = "*"
         const val MAX_PINNED = 4

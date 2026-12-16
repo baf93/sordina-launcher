@@ -329,7 +329,7 @@ fun SettingsScreen(
                     Spacer(Modifier.height(8.dp))
                     Group {
                         Toggle(tr(R.string.car_on), prefs.homeCar, null, Icons.Rounded.DirectionsCar) { v -> change { prefs.homeCar = v } }
-                        if (prefs.homeCar) Toggle(tr(R.string.n_car_calls_only), prefs.carQuiet && perms.policy, if (perms.policy) null else tr(R.string.s_car_quiet_access), Icons.Rounded.Call) { v ->
+                        if (prefs.homeCar && !Edition.LITE) Toggle(tr(R.string.n_car_calls_only), prefs.carQuiet && perms.policy, if (perms.policy) null else tr(R.string.s_car_quiet_access), Icons.Rounded.Call) { v ->
                             if (v && !perms.policy) runCatching { ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
                             change { prefs.carQuiet = v }
                         }
