@@ -154,6 +154,7 @@
     <string name="s_haptics">진동</string>
     <string name="s_search">검색</string>
     <string name="s_keyboard">키보드 바로 열기</string>
+    <string name="s_results_bottom">결과를 검색창 가까이</string>
     <string name="s_other">기타</string>
     <string name="s_export">내보내기</string>
     <string name="s_import">가져오기</string>

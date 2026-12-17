@@ -154,6 +154,7 @@
     <string name="s_haptics">Getaran</string>
     <string name="s_search">Pencarian</string>
     <string name="s_keyboard">Keyboard langsung terbuka</string>
+    <string name="s_results_bottom">Hasil di dekat bilah</string>
     <string name="s_other">Lainnya</string>
     <string name="s_export">Ekspor</string>
     <string name="s_import">Impor</string>

@@ -191,6 +191,7 @@
     <string name="s_haptics">Vibration</string>
     <string name="s_search">Search</string>
     <string name="s_keyboard">Open the keyboard right away</string>
+    <string name="s_results_bottom">Results next to the bar</string>
     <string name="s_other">Other</string>
     <string name="s_export">Export</string>
     <string name="s_import">Import</string>

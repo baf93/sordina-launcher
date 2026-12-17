@@ -154,6 +154,7 @@
     <string name="s_haptics">振动</string>
     <string name="s_search">搜索</string>
     <string name="s_keyboard">立即打开键盘</string>
+    <string name="s_results_bottom">结果靠近搜索栏</string>
     <string name="s_other">其他</string>
     <string name="s_export">导出</string>
     <string name="s_import">导入</string>

@@ -83,6 +83,7 @@ import app.sordina.data.Actions
 import app.sordina.data.AppEntry
 import app.sordina.data.Candidate
 import app.sordina.ui.Confirm
+import androidx.compose.foundation.layout.ime
 import app.sordina.data.Kind
 import app.sordina.data.CardLook
 import app.sordina.data.Card
@@ -292,7 +293,9 @@ class MainActivity : ComponentActivity(), Ops {
                         // Prima di chiamare: il foglio di Sordina, con il nome e il numero, Chiama grande e Annulla sotto
                         callAsk?.let { (c, i) ->
                             val who = (c.act as? Act.Call)?.contact
-                            if (who != null) Confirm(
+                            // Il foglio sale solo a tastiera giù del tutto: se compare mentre la tastiera scende, salta su e poi ricade
+                            val imeDown = androidx.compose.foundation.layout.WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) == 0
+                            if (who != null && imeDown) Confirm(
                                 tr(R.string.call_confirm, who.name), who.number, tr(R.string.call),
                                 onConfirm = { run(c, i, confirmed = true) }, onDismiss = { callAsk = null },
                             )
@@ -564,7 +567,13 @@ class MainActivity : ComponentActivity(), Ops {
 
     internal fun run(c: Candidate, index: Int, confirmed: Boolean = false) {
         // Una chiamata parte solo dopo un "Chiama" esplicito: un tocco o un Invio per sbaglio non chiama nessuno
-        if (c.act is Act.Call && !confirmed) { callAsk = c to index; return }
+        if (c.act is Act.Call && !confirmed) {
+            // Prima giù la tastiera (e via il fuoco dalla barra, così non torna su): il foglio aspetta che sia scesa
+            runCatching { currentFocus?.clearFocus() }
+            runCatching { androidx.core.view.WindowCompat.getInsetsController(window, window.decorView).hide(androidx.core.view.WindowInsetsCompat.Type.ime()) }
+            callAsk = c to index
+            return
+        }
         // Un allarme salvato: impronta, poi il codice va a Home Assistant. Non si impara né si propone
         (c.act as? Act.AlarmOff)?.let { a -> alarmOff(a.entity); return }
         (c.act as? Act.AlarmOn)?.let { a -> alarmOn(a.entity, a.mode); return }

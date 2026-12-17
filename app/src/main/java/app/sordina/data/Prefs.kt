@@ -126,6 +126,11 @@ class Prefs(context: Context) {
         get() = runCatching { ThemeMode.valueOf(str("mode", "AUTO")) }.getOrDefault(ThemeMode.AUTO)
         set(v) = put { putString("mode", v.name) }
 
+    /** Ricerca: i risultati partono dalla barra (il principale subito sopra) invece che dall'alto */
+    var resultsBottom: Boolean
+        get() = sp.getBoolean("resultsBottom", false)
+        set(v) = put { putBoolean("resultsBottom", v) }
+
     var keyboardOnOpen: Boolean
         get() = sp.getBoolean("keyboardOnOpen", true)
         set(v) = put { putBoolean("keyboardOnOpen", v) }

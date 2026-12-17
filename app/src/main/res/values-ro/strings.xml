@@ -154,6 +154,7 @@
     <string name="s_haptics">Vibrații</string>
     <string name="s_search">Căutare</string>
     <string name="s_keyboard">Tastatura deschisă imediat</string>
+    <string name="s_results_bottom">Rezultate lângă bară</string>
     <string name="s_other">Altele</string>
     <string name="s_export">Exportă</string>
     <string name="s_import">Importă</string>

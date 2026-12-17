@@ -402,6 +402,7 @@ fun SettingsScreen(
                     Spacer(Modifier.height(8.dp))
                     Group {
                         Toggle(tr(R.string.s_keyboard), prefs.keyboardOnOpen, null, Icons.Rounded.Keyboard) { v -> change { prefs.keyboardOnOpen = v } }
+                        Toggle(tr(R.string.s_results_bottom), prefs.resultsBottom, null, Icons.Rounded.VerticalAlignBottom) { v -> change { prefs.resultsBottom = v } }
                     }
                     // Le app fissate: in cima, nell'ordine che scegli (fino a 4). Si aggiungono da qui o tenendo premuta una proposta.
                     Topic(tr(R.string.s_pinned), tr(R.string.n_pinned_hint, Prefs.MAX_PINNED))

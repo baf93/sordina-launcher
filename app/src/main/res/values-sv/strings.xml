@@ -154,6 +154,7 @@
     <string name="s_haptics">Vibration</string>
     <string name="s_search">Sök</string>
     <string name="s_keyboard">Tangentbord direkt</string>
+    <string name="s_results_bottom">Resultat vid fältet</string>
     <string name="s_other">Övrigt</string>
     <string name="s_export">Exportera</string>
     <string name="s_import">Importera</string>

@@ -154,6 +154,7 @@
     <string name="s_haptics">การสั่น</string>
     <string name="s_search">ค้นหา</string>
     <string name="s_keyboard">เปิดแป้นพิมพ์ทันที</string>
+    <string name="s_results_bottom">ผลลัพธ์ใกล้แถบค้นหา</string>
     <string name="s_other">อื่นๆ</string>
     <string name="s_export">ส่งออก</string>
     <string name="s_import">นำเข้า</string>

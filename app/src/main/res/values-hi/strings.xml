@@ -154,6 +154,7 @@
     <string name="s_haptics">वाइब्रेशन</string>
     <string name="s_search">खोज</string>
     <string name="s_keyboard">कीबोर्ड तुरंत खुले</string>
+    <string name="s_results_bottom">नतीजे बार के पास</string>
     <string name="s_other">अन्य</string>
     <string name="s_export">एक्सपोर्ट</string>
     <string name="s_import">इंपोर्ट</string>

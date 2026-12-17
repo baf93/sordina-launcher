@@ -154,6 +154,7 @@
     <string name="s_haptics">Δόνηση</string>
     <string name="s_search">Αναζήτηση</string>
     <string name="s_keyboard">Πληκτρολόγιο αμέσως</string>
+    <string name="s_results_bottom">Αποτελέσματα κοντά στη γραμμή</string>
     <string name="s_other">Άλλα</string>
     <string name="s_export">Εξαγωγή</string>
     <string name="s_import">Εισαγωγή</string>

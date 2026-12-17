@@ -154,6 +154,7 @@
     <string name="s_haptics">الاهتزاز</string>
     <string name="s_search">البحث</string>
     <string name="s_keyboard">لوحة المفاتيح فورًا</string>
+    <string name="s_results_bottom">النتائج قرب الشريط</string>
     <string name="s_other">أخرى</string>
     <string name="s_export">تصدير</string>
     <string name="s_import">استيراد</string>

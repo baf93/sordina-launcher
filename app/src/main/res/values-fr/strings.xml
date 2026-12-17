@@ -154,6 +154,7 @@
     <string name="s_haptics">Vibrations</string>
     <string name="s_search">Recherche</string>
     <string name="s_keyboard">Clavier ouvert direct</string>
+    <string name="s_results_bottom">Résultats près de la barre</string>
     <string name="s_other">Autre</string>
     <string name="s_export">Exporter</string>
     <string name="s_import">Importer</string>

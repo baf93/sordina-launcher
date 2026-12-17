@@ -154,6 +154,7 @@
     <string name="s_haptics">Trillen</string>
     <string name="s_search">Zoeken</string>
     <string name="s_keyboard">Toetsenbord meteen open</string>
+    <string name="s_results_bottom">Resultaten bij de balk</string>
     <string name="s_other">Overig</string>
     <string name="s_export">Exporteren</string>
     <string name="s_import">Importeren</string>

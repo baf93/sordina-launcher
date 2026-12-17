@@ -154,6 +154,7 @@
     <string name="s_haptics">Вибрация</string>
     <string name="s_search">Поиск</string>
     <string name="s_keyboard">Клавиатура сразу</string>
+    <string name="s_results_bottom">Результаты у строки поиска</string>
     <string name="s_other">Другое</string>
     <string name="s_export">Экспорт</string>
     <string name="s_import">Импорт</string>

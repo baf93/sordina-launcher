@@ -154,6 +154,7 @@
     <string name="s_haptics">Vibrace</string>
     <string name="s_search">Hledání</string>
     <string name="s_keyboard">Klávesnice hned otevřená</string>
+    <string name="s_results_bottom">Výsledky u lišty</string>
     <string name="s_other">Ostatní</string>
     <string name="s_export">Exportovat</string>
     <string name="s_import">Importovat</string>

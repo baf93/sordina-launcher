@@ -154,6 +154,7 @@
     <string name="s_haptics">Titreşim</string>
     <string name="s_search">Arama</string>
     <string name="s_keyboard">Klavye hemen açık</string>
+    <string name="s_results_bottom">Sonuçlar çubuğun yanında</string>
     <string name="s_other">Diğer</string>
     <string name="s_export">Dışa aktar</string>
     <string name="s_import">İçe aktar</string>

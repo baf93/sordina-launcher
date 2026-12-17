@@ -152,6 +152,7 @@ fun IntentScreen(
     topDark: Boolean? = null,
     glass: Boolean = false,
     showIcons: Boolean = false,
+    resultsBottom: Boolean = false,
 ) {
     val c = S.c
     val icons = remember { HashMap<String, androidx.compose.ui.graphics.ImageBitmap?>() }
@@ -227,30 +228,47 @@ fun IntentScreen(
                 ) { Icon(Icons.Rounded.Apps, tr(R.string.all_apps), Modifier.size(22.dp), tint = S.c.ink) }
             }
             if (query.isNotBlank()) {
-                // I risultati salgono dalla barra: il principale appena sopra, sotto il pollice; gli altri sopra di lui,
-                // i più probabili più vicini. La lista parte dal fondo e scorrendo in su si vede il resto
-                Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
-                    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState(), reverseScrolling = true).padding(horizontal = 16.dp)) {
-                        val ready = result.candidates.firstOrNull()?.takeIf { result.confident && it.toOthers }
-                        val first = result.candidates.firstOrNull()
-                        // Il resto, diviso per tipo come le categorie della pagina Sordina: titolo grande, quanti sono, un blocco
-                        val rest = result.candidates.withIndex().filter { it.index > 0 }
-                        KIND_ORDER.reversed().forEach { kind ->
-                            val group = rest.filter { it.value.kind == kind }.reversed()
-                            if (group.isNotEmpty()) {
-                                Section(kindTitle(kind), if (group.size > 1) "${group.size}" else null)
-                                Column(Modifier.fillMaxWidth().clip(BLOCK).background(surface())) {
-                                    group.forEachIndexed { j, (i, cand) ->
-                                        if (j > 0) Box(Modifier.fillMaxWidth().padding(start = 66.dp).height(1.dp).background(c.line))
-                                        CandidateLine(cand, query, icon(cand)) { onRun(cand, i) }
-                                    }
+                val ready = result.candidates.firstOrNull()?.takeIf { result.confident && it.toOthers }
+                val first = result.candidates.firstOrNull()
+                // Il resto, diviso per tipo come le categorie della pagina Sordina: titolo grande, quanti sono, un blocco
+                val rest = result.candidates.withIndex().filter { it.index > 0 }
+                val main: @Composable () -> Unit = {
+                    if (ready != null) ReadyBlock(ready, icon(ready)) { onRunConfirmed(ready, 0) }
+                    else if (first != null) EnterBlock(first, query, icon(first)) { onRun(first, 0) }
+                }
+                /** [up]: dalla barra in su, i più probabili più vicini al principale */
+                val others: @Composable (Boolean) -> Unit = { up ->
+                    (if (up) KIND_ORDER.reversed() else KIND_ORDER).forEach { kind ->
+                        val group = rest.filter { it.value.kind == kind }.let { if (up) it.reversed() else it }
+                        if (group.isNotEmpty()) {
+                            Section(kindTitle(kind), if (group.size > 1) "${group.size}" else null)
+                            Column(Modifier.fillMaxWidth().clip(BLOCK).background(surface())) {
+                                group.forEachIndexed { j, (i, cand) ->
+                                    if (j > 0) Box(Modifier.fillMaxWidth().padding(start = 66.dp).height(1.dp).background(c.line))
+                                    CandidateLine(cand, query, icon(cand)) { onRun(cand, i) }
                                 }
                             }
                         }
-                        if (rest.isNotEmpty()) Spacer(Modifier.height(16.dp))
-                        if (ready != null) ReadyBlock(ready, icon(ready)) { onRunConfirmed(ready, 0) }
-                        else if (first != null) EnterBlock(first, query, icon(first)) { onRun(first, 0) }
+                    }
+                }
+                if (resultsBottom) {
+                    // I risultati salgono dalla barra: il principale appena sopra, sotto il pollice; gli altri sopra di lui.
+                    // La lista parte dal fondo e scorrendo in su si vede il resto
+                    Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
+                        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState(), reverseScrolling = true).padding(horizontal = 16.dp)) {
+                            others(true)
+                            if (rest.isNotEmpty()) Spacer(Modifier.height(16.dp))
+                            main()
+                            Spacer(Modifier.height(8.dp))
+                        }
+                    }
+                } else {
+                    // Di serie come sempre: il principale in cima, sotto gli altri per tipo
+                    Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
                         Spacer(Modifier.height(8.dp))
+                        main()
+                        others(false)
+                        Spacer(Modifier.height(16.dp))
                     }
                 }
             } else {

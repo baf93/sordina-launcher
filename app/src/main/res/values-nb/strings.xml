@@ -154,6 +154,7 @@
     <string name="s_haptics">Vibrasjon</string>
     <string name="s_search">Søk</string>
     <string name="s_keyboard">Tastatur med en gang</string>
+    <string name="s_results_bottom">Resultater ved feltet</string>
     <string name="s_other">Annet</string>
     <string name="s_export">Eksporter</string>
     <string name="s_import">Importer</string>

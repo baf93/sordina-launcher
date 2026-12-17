@@ -351,6 +351,7 @@ internal fun MainActivity.Root() {
                 }
                 Screen.INTENT -> IntentScreen(
                     showIcons = remember(prefsVersion) { prefs.appIcons },
+                    resultsBottom = remember(prefsVersion) { prefs.resultsBottom },
                     topDark = backdrop.topDark,
                     glass = backdrop.active && glassPref,
                     catalog = catalog,
